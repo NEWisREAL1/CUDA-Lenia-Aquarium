@@ -1,0 +1,73 @@
+{
+  "name": "precision",
+  "description": "FP32 / FP16 / FP8 / FP4 precision benchmark vs gpu_naive across grid sizes 128..4096.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": {
+      "type": "tiled",
+      "creature": "mix",
+      "spacing": 128
+    }
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": [
+        "gpu_naive",
+        "gpu_fp32",
+        "gpu_fp16",
+        "gpu_fp8",
+        "gpu_fp4"
+      ],
+      "sizes": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "steps": 30,
+      "repeats": 3,
+      "check_against": "gpu_naive"
+    },
+    {
+      "type": "bench",
+      "impls": [
+        "gpu_fp16",
+        "gpu_fp8",
+        "gpu_fp4"
+      ],
+      "sizes": [
+        1024,
+        2048
+      ],
+      "steps": 30,
+      "repeats": 3,
+      "knobs": {
+        "gpu_fp16": {
+          "accum": [
+            "fp16",
+            "fp32"
+          ]
+        },
+        "gpu_fp8": {
+          "accum": [
+            "fp16",
+            "fp32"
+          ],
+          "format": [
+            "e4m3",
+            "e5m2"
+          ]
+        },
+        "gpu_fp4": {
+          "accum": [
+            "fp16",
+            "fp32"
+          ]
+        }
+      }
+    }
+  ]
+}
