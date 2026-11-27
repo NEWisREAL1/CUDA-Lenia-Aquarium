@@ -1,0 +1,11 @@
+build/
+out/
+results/scratch/
+automaton-poc/
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+.vs/
+.vscode/
+__pycache__/
+*.pyc

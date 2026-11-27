@@ -1,0 +1,17 @@
+{
+  "name": "demo_render",
+  "description": "Visual sanity check: tiled:mix creatures must persist and move (not die out, not fill the world). task0: gpu_naive 512^2 x 300 steps. task1/task2: cpu_ref and gpu_naive at 128^2 x 30 steps must look identical.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 }
+  },
+  "tasks": [
+    { "type": "render", "impl": "gpu_naive", "sizes": [512], "steps": 300,
+      "gif": { "every": 2, "max_dim": 512, "delay_cs": 4 },
+      "png_at": [0, 100, 300], "dump_at": [300] },
+    { "type": "render", "impl": "cpu_ref", "sizes": [128], "steps": 30,
+      "gif": { "every": 1, "max_dim": 256, "delay_cs": 6 }, "png_at": [30], "dump_at": [30] },
+    { "type": "render", "impl": "gpu_naive", "sizes": [128], "steps": 30,
+      "gif": { "every": 1, "max_dim": 256, "delay_cs": 6 }, "png_at": [30], "dump_at": [30] }
+  ]
+}

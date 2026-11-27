@@ -1,0 +1,18 @@
+{
+  "name": "baseline_sweep",
+  "description": "Both baselines, size sweep on the canonical scenario (tiled:mix). Steps/repeats are capped per size for the CPU (single thread, ~20 min at 4096^2) and for the GPU at 2048^2+ (repeat spread there is <1%, more steps add no precision). Final states are checked against gpu_naive at equal step counts.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [128, 256, 512, 1024, 2048, 4096]
+  },
+  "tasks": [
+    { "type": "bench", "impls": ["cpu_ref", "gpu_naive"],
+      "steps": 100, "warmup_runs": 1, "warmup_steps": 10, "repeats": 5,
+      "knobs": { "gpu_naive": { "block": ["16x16"] } },
+      "cpu_limits": { "steps_by_size": { "128": 20, "256": 10, "512": 5, "1024": 3, "2048": 2, "4096": 1 },
+                      "max_repeats_large": 3, "large_from": 1024, "max_size": 4096 },
+      "gpu_limits": { "steps_by_size": { "2048": 30, "4096": 10 } },
+      "check_against": "gpu_naive" }
+  ]
+}

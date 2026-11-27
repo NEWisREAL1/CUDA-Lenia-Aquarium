@@ -1,0 +1,10 @@
+{
+  "name": "crosscheck_chakazul",
+  "description": "State dumps for scripts/crosscheck_chakazul.py, which re-runs the same initial states with Chakazul's FFT algorithm (numpy, float64) and compares. Validates the trusted reference itself.",
+  "defaults": { "preset": "presets/aquarium.json", "impl": "cpu_ref", "gif": false },
+  "tasks": [
+    { "type": "render", "scenario": "tiled:mix,spacing=128", "sizes": [256], "steps": 50, "dump_at": [0, 1, 10, 50] },
+    { "type": "render", "scenario": "centered:lithos", "sizes": [128], "steps": 10, "dump_at": [0, 1, 10] },
+    { "type": "render", "scenario": "soup:7,density=0.5,region=0.4", "sizes": [128], "steps": 5, "dump_at": [0, 1, 5] }
+  ]
+}
