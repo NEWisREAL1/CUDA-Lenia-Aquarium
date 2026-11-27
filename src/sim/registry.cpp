@@ -4,6 +4,7 @@
 
 #include "impls/cpu_ref/cpu_ref.h"
 #include "impls/gpu_naive/gpu_naive.cuh"
+#include "impls/gpu_zeroskip/gpu_zeroskip.cuh"
 
 namespace lenia {
 
@@ -14,6 +15,9 @@ const std::vector<ImplInfo>& list_impls() {
        [] { return std::unique_ptr<Simulator>(new CpuRef()); }},
       {"gpu_naive", "Naive GPU: 1 thread/cell, AoS global memory, H2D/D2H every step", ImplKind::GPU,
        {"block"}, [] { return std::unique_ptr<Simulator>(new GpuNaive()); }},
+      {"gpu_zeroskip", "Warp-coherent zero-weight skipping (row-spans / compact taps / uniform branch)",
+       ImplKind::GPU, {"block", "mode", "threshold"},
+       [] { return std::unique_ptr<Simulator>(new GpuZeroSkip()); }},
   };
   return impls;
 }
