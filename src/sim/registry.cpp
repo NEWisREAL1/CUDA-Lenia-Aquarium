@@ -3,8 +3,10 @@
 #include <stdexcept>
 
 #include "impls/cpu_ref/cpu_ref.h"
+#include "impls/gpu_coalesced/gpu_coalesced.cuh"
 #include "impls/gpu_naive/gpu_naive.cuh"
 #include "impls/gpu_precision/gpu_precision.cuh"
+#include "impls/gpu_resident/gpu_resident.cuh"
 
 namespace lenia {
 
@@ -26,6 +28,10 @@ const std::vector<ImplInfo>& list_impls() {
       {"gpu_fp4", "Precision study (FP4): SoA __nv_fp4x2_e2m1 (2/byte) state/weights, Blackwell cvt+__hfma2, 8x less BW",
        ImplKind::GPU, {"block", "accum"},
        [] { return std::unique_ptr<Simulator>(new GpuPrecision(Precision::FP4_E2M1)); }},
+      {"gpu_resident", "Persistent VRAM residency: state stays on GPU across steps (AoS kernels)", ImplKind::GPU,
+       {"block", "pinned", "transfer_every"}, [] { return std::unique_ptr<Simulator>(new GpuResident()); }},
+      {"gpu_coalesced", "Coalesced memory access: planar SoA, warp-aligned blocks, __ldg, optional halo_pad",
+       ImplKind::GPU, {"block", "halo_pad", "ldg"}, [] { return std::unique_ptr<Simulator>(new GpuCoalesced()); }},
   };
   return impls;
 }

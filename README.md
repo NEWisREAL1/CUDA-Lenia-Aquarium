@@ -13,8 +13,8 @@ reference and benchmarked against a naive GPU baseline on identical inputs.
 | Shared-memory tiled 2D convolution | Poysian | |
 | Warp-coherent zero-weight skipping | Hikaru | |
 | FP32/FP16/FP8/FP4 precision | Hikaru | |
-| Persistent VRAM residency | Wan | |
-| Coalesced memory access | Wan | |
+| `gpu_resident`: persistent VRAM residency across steps (same AoS kernels) | Wan | done |
+| `gpu_coalesced`: coalesced planar SoA, warp-aligned blocks, aligned halo-pad | Wan | done |
 
 ## Model
 
@@ -114,6 +114,10 @@ check first: [results/official/README.md](results/official/README.md)). `results
 | `baseline_sweep.json` | size sweep 128²…4096², canonical scenario `tiled:mix` |
 | `demo_render.json` | GIF/PNG of `tiled:mix` (`gpu_naive` 512² × 300 steps), plus `cpu_ref` vs `gpu_naive` at 128² × 30 steps for a side-by-side look |
 | `profile_naive.json` | small GPU-only run (512², 5 steps) for the profiling scripts |
+| `resident.json` | verify (128²–256²) + size sweep (128²–4096²) of `gpu_resident` vs `gpu_naive` |
+| `coalesced.json` | verify (128²–256²) + size sweep (128²–4096²) of `gpu_coalesced` vs `gpu_naive` |
+| `profile_resident.json` | small GPU-only run (512², 5 steps) for profiling `gpu_resident` |
+| `profile_coalesced.json` | small GPU-only run (512², 5 steps) for profiling `gpu_coalesced` |
 | `crosscheck_chakazul.json` | dumps for `scripts/crosscheck_chakazul.py` (validates `cpu_ref` itself) |
 
 ### Experiment files
@@ -257,6 +261,36 @@ Laptop 4 GB (`gpu_naive`, CUDA 13.3), Windows 11 (WDDM). `tiled:mix`, median of 
 - **Demo render.** `gpu_naive` at 512² × 300 steps: all 16 creatures survive and move, and lithos is
   stationary as expected. At 128² × 30 steps, `cpu_ref` and `gpu_naive` differ by at most 1.2e-4
   (mean 3e-7), so they are visually identical.
+
+### `gpu_resident` and `gpu_coalesced` (Colab Tesla T4, sm_75, CUDA 13.0)
+
+Both implementations pass `ctest` (`test_conformance`) and `verify` at 128²–256² (steps 1 and 10) with
+bit-exact agreement (`check_max_abs = 0`) against `gpu_naive`. Median ms/step on `tiled:mix`
+(`experiments/resident.json`, `experiments/coalesced.json`; 100 steps at 128²–512², 50 at 1024²,
+20 at 2048², 10 at 4096²):
+
+| Grid | `gpu_naive` (ms/step) | `gpu_resident` (`pinned=false, te=0`) | `gpu_resident` H2D+D2H cut | `gpu_coalesced` (`32×8, halo_pad=false`) | `gpu_coalesced` (`32×8, halo_pad=true`) | `gpu_coalesced` speedup (total / `conv`) |
+|---|---|---|---|---|---|---|
+| 128² | 2.634 / 2.460 | 2.368 (1.04×) | 88× | 2.134 (1.23×) | 1.442 | **1.83×** / 1.98× |
+| 256² | 8.977 / 8.255 | 7.982 (1.03×) | 88× | 7.508 (1.20×) | 5.030 | **1.79×** / 1.87× |
+| 512² | 35.38 / 32.01 | 31.96 (1.00×*) | 78× | 27.14 (1.30×) | 18.01 | **1.96×** / 2.05× |
+| 1024² | 137.3 / 135.2 | 132.4 (1.02×) | 43× | 108.9 (1.26×) | 73.32 | **1.87×** / 1.95× |
+| 2048² | 549.0 / 544.3 | 527.2 (1.03×) | 19× | 440.0 (1.25×) | 294.7 | **1.86×** / 1.94× |
+| 4096² | 2,212 / 2,228 | 2,154 (1.03×) | 9.4× | 1,784 (1.24×) | 1,198 | **1.85×** / 1.92× |
+
+*(Baseline column lists `gpu_naive` from the `coalesced` / `resident` sweeps respectively; each speedup uses its own sweep's `gpu_naive` baseline. \*At 512², T4's 70 W boost clock settled ~4% lower during later series in `resident.json`.)*
+
+- **`gpu_resident` (`nsys`, 512² × 5 steps + 1 warmup):** reduces PCIe transfers from 7 H2D / 6 D2H + 24
+  `cudaEventSynchronize` calls to 3 H2D / 2 D2H (weights + 1 warmup + 1 timed run) and 0 mid-step syncs.
+  Because `conv_naive` dominates (~95% of step time), standalone speedup follows Amdahl's Law (~1.03–1.04×).
+  Pinned staging cuts DMA time 3×, but for one-shot boundary transfers (`transfer_every=0`) the host copy
+  into pinned memory offsets it; pinned only wins under per-step transfers (`transfer_every=1`).
+- **`gpu_coalesced` (`ncu --set full`, kernel 0 @ 512², locked 585 MHz):** `conv_soa_padded` (`32×8`,
+  `ldg=false`, `halo_pad=true`) drops duration from **4.97 ms → 2.91 ms**, executed instructions from
+  **285.5 M → 77.8 M** (3.67× fewer), L2 active cycles by **5.4×**, and DRAM active cycles by **2.8×**,
+  while raising L1/TEX hit rate from 98.61% → 99.45% and memory-pipe utilization from 52.1% → 89.0%.
+  `pack_halo_soa` adds only 0.033 ms/step (0.1% of GPU time). Explicit `__ldg` was slower than plain
+  `__restrict__` across all tested configurations on Turing (`sm_75`), so `ldg` defaults to `false`.
 
 Official numbers will come from the designated benchmark machine (not chosen yet), using the same
 experiment files.
