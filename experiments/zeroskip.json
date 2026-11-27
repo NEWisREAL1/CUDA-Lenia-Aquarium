@@ -1,0 +1,65 @@
+{
+  "name": "zeroskip",
+  "description": "Warp-coherent zero-weight skipping benchmark (spans / compact / branch) vs gpu_naive across grid sizes 128..4096.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": {
+      "type": "tiled",
+      "creature": "mix",
+      "spacing": 128
+    }
+  },
+  "tasks": [
+    {
+      "type": "verify",
+      "impls": [
+        "gpu_zeroskip"
+      ],
+      "reference": "cpu_ref",
+      "sizes": [
+        128
+      ],
+      "checkpoints": [
+        1,
+        10
+      ],
+      "tolerance": "auto",
+      "knobs": {
+        "gpu_zeroskip": {
+          "mode": [
+            "spans",
+            "compact",
+            "branch"
+          ]
+        }
+      }
+    },
+    {
+      "type": "bench",
+      "impls": [
+        "gpu_naive",
+        "gpu_zeroskip"
+      ],
+      "sizes": [
+        128,
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "steps": 30,
+      "repeats": 3,
+      "knobs": {
+        "gpu_zeroskip": {
+          "mode": [
+            "spans",
+            "compact",
+            "branch"
+          ]
+        }
+      },
+      "check_against": "gpu_naive"
+    }
+  ]
+}

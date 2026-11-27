@@ -5,6 +5,7 @@
 #include "impls/cpu_ref/cpu_ref.h"
 #include "impls/gpu_coalesced/gpu_coalesced.cuh"
 #include "impls/gpu_naive/gpu_naive.cuh"
+#include "impls/gpu_zeroskip/gpu_zeroskip.cuh"
 #include "impls/gpu_precision/gpu_precision.cuh"
 #include "impls/gpu_resident/gpu_resident.cuh"
 
@@ -17,6 +18,9 @@ const std::vector<ImplInfo>& list_impls() {
        [] { return std::unique_ptr<Simulator>(new CpuRef()); }},
       {"gpu_naive", "Naive GPU: 1 thread/cell, AoS global memory, H2D/D2H every step", ImplKind::GPU,
        {"block"}, [] { return std::unique_ptr<Simulator>(new GpuNaive()); }},
+      {"gpu_zeroskip", "Warp-coherent zero-weight skipping (row-spans / compact taps / uniform branch)",
+       ImplKind::GPU, {"block", "mode", "threshold"},
+       [] { return std::unique_ptr<Simulator>(new GpuZeroSkip()); }},
       {"gpu_fp32", "Precision study (FP32): SoA 2-cell/thread sliding-window pair conv, FP32 state/weights",
        ImplKind::GPU, {"block"}, [] { return std::unique_ptr<Simulator>(new GpuPrecision(Precision::FP32)); }},
       {"gpu_fp16", "Precision study (FP16): SoA __half2 state/weights, __hfma2 conv, 2x less memory/BW",
