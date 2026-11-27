@@ -9,7 +9,7 @@ reference and benchmarked against a naive GPU baseline on identical inputs.
 |---|---|---|
 | `cpu_ref`: single-thread double-precision reference (1st baseline) | base | done |
 | `gpu_naive`: 1 thread/cell, AoS global memory, H2D/D2H every step (2nd baseline) | base | done |
-| cuFFT circular convolution | New | |
+| `gpu_fft`: cuFFT circular convolution (R2C ×3, real-spectrum multiply, batched C2R), see [docs/gpu_fft.md](docs/gpu_fft.md) | New | done |
 | Shared-memory tiled 2D convolution | Poysian | |
 | Warp-coherent zero-weight skipping | Hikaru | |
 | FP32/FP16/FP8/FP4 precision | Hikaru | |
@@ -118,6 +118,9 @@ check first: [results/official/README.md](results/official/README.md)). `results
 | `coalesced.json` | verify (128²–256²) + size sweep (128²–4096²) of `gpu_coalesced` vs `gpu_naive` |
 | `profile_resident.json` | small GPU-only run (512², 5 steps) for profiling `gpu_resident` |
 | `profile_coalesced.json` | small GPU-only run (512², 5 steps) for profiling `gpu_coalesced` |
+| `fft.json` | verify (128²–256², every knob combination) + size sweep (128²–4096²) of `gpu_fft` vs `gpu_naive` |
+| `fft_accuracy.json` | error growth of `gpu_fft` (fp32/fp64 FFT) and `gpu_naive` vs `cpu_ref`, steps 1…100 (report only) |
+| `profile_fft.json` | small GPU-only run (512², 5 steps) for profiling `gpu_fft` |
 | `crosscheck_chakazul.json` | dumps for `scripts/crosscheck_chakazul.py` (validates `cpu_ref` itself) |
 
 ### Experiment files
@@ -197,7 +200,9 @@ implementations or knobs are errors reported before anything runs.
   - CPU invariants: values stay in [0,1] and finite, an empty world stays empty, results are periodic
     translation-equivariant (bit-exact), and 1 step matches a separate naive per-cell re-derivation (exact);
   - experiment schema validation;
-  - `test_conformance`: **every registered implementation** vs `cpu_ref` at 128², steps 1 and 10.
+  - `test_conformance`: **every registered implementation** vs `cpu_ref` at 128², steps 1 and 10;
+  - `test_gpu_fft`: every valid `gpu_fft` knob combination vs `gpu_naive` (U planes on square /
+    non-square / odd-width grids, a delta-function kernel check, one full step, knob validation).
 - **GPU tolerance.** A GPU implementation is checked against `cpu_ref` (double) at short horizons, steps 1
   and 10, on small grids (≤ 256²). Lenia with dt = 1 and clipping is chaotic, so errors grow with the step
   count. `tolerance_calibration.json` measured this growth for `gpu_naive` (FP32) vs `cpu_ref`, `tiled:mix`

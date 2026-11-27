@@ -1,0 +1,20 @@
+{
+  "name": "profile_fft",
+  "description": "Small GPU-only run for scripts/profile_nsys and scripts/profile_ncu: gpu_fft (defaults) at 512^2, 5 steps. NVTX sub-ranges inside conv: fft_pack, fft_fwd, spectral_mul, fft_inv, fft_narrow.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [512]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["gpu_fft"],
+      "steps": 5,
+      "warmup_runs": 1,
+      "warmup_steps": 1,
+      "repeats": 1,
+      "knobs": { "gpu_fft": { "fft_prec": ["fp32"], "input": ["auto"], "inv_batch": ["auto"] } }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "fft_accuracy",
+  "description": "Error growth of gpu_fft (fp32 and fp64 FFT) vs cpu_ref over steps 1..100, next to gpu_naive (report only, never fails). Compares global FFT rounding error with naive's local summation error.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 }
+  },
+  "tasks": [
+    {
+      "type": "verify",
+      "impls": ["gpu_naive", "gpu_fft"],
+      "reference": "cpu_ref",
+      "sizes": [128, 256],
+      "checkpoints": [1, 2, 5, 10, 20, 50, 100],
+      "tolerance": "report",
+      "knobs": { "gpu_fft": { "fft_prec": ["fp32", "fp64"] } }
+    }
+  ]
+}
