@@ -9,3 +9,4 @@ automaton-poc/
 .vscode/
 __pycache__/
 *.pyc
+.venv/
