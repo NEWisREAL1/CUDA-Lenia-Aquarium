@@ -1,0 +1,50 @@
+{
+  "name": "tiled",
+  "description": "Shared-memory tiled 2D convolution (gpu_tiled) vs gpu_naive: correctness at 128^2-256^2 across coarsening, channel fusion, and constant-weight caching, plus size sweep 128^2-4096^2.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [128, 256, 512, 1024, 2048, 4096]
+  },
+  "tasks": [
+    {
+      "type": "verify",
+      "impls": ["gpu_tiled"],
+      "reference": "cpu_ref",
+      "sizes": [128, 256],
+      "checkpoints": [1, 10],
+      "tolerance": "auto",
+      "knobs": {
+        "gpu_tiled": {
+          "block": ["16x16", "32x8"],
+          "coarsen": ["1x1", "2x1", "4x1", "2x2", "4x2"],
+          "fuse_src": [false, true],
+          "const_w": [false, true]
+        }
+      }
+    },
+    {
+      "type": "bench",
+      "impls": ["gpu_naive", "gpu_tiled"],
+      "steps": 100,
+      "warmup_runs": 1,
+      "warmup_steps": 10,
+      "repeats": 5,
+      "knobs": {
+        "gpu_naive": { "block": ["16x16"] },
+        "gpu_tiled": {
+          "block": ["32x8"],
+          "coarsen": ["1x1", "2x2", "4x1", "4x2"],
+          "fuse_src": [false, true],
+          "const_w": [true]
+        }
+      },
+      "gpu_limits": {
+        "steps_by_size": { "1024": 50, "2048": 20, "4096": 10 },
+        "max_repeats_large": 3,
+        "large_from": 2048
+      },
+      "check_against": "gpu_naive"
+    }
+  ]
+}
