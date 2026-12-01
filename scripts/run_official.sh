@@ -3,11 +3,20 @@
 # then every experiment, profile and render the report needs, collected into ONE folder plus ONE
 # archive to send back for analysis. Plan and report mapping: docs/benchmark_plan.md.
 #
-#   scripts/run_official.sh                          # everything
+#   scripts/run_official.sh --clean --sudo-ncu       # the official run: everything, from a clean slate
 #   scripts/run_official.sh --dry-run                # print the plan only
 #   scripts/run_official.sh --phases verify,headline
-#   scripts/run_official.sh --resume results/official/<machine>/<stamp>
+#   scripts/run_official.sh --resume results/official/<machine>/<stamp> [--sudo-ncu]
 #   options: --machine <label>  --lenia <path>  --skip-build  --no-archive
+#   --clean     before starting: move this machine's previous runs (results/official/<machine>/) and
+#               archives to results/scratch/old_runs/<time>/ (git-ignored; delete when no longer needed)
+#               and delete build/linux-release so the binary is rebuilt from scratch
+#   --sudo-ncu  run only Nsight Compute through sudo (GPU counters need root): asks for the password
+#               ONCE at the start, keeps it alive, and gives the files back to you afterwards
+#
+# Over SSH, run inside tmux so a dropped connection does not kill the 1.5-3 h run:
+#   tmux new -s bench            (detach: Ctrl-b then d; reattach: tmux attach -t bench)
+#   git pull && scripts/run_official.sh --clean --sudo-ncu
 #
 # Phases (in order): build, verify, headline, render, profile, ablation   (= "all", the default)
 #                    extra (not in "all"): baseline_sweep (subset of all_defaults), crosscheck_chakazul
@@ -17,7 +26,7 @@ set -u
 cd "$(dirname "$0")/.."
 REPO=$(pwd)
 
-MACHINE="" PHASES="all" RESUME="" LENIA="${LENIA:-}" SKIP_BUILD=0 DRY=0 NO_ARCHIVE=0
+MACHINE="" PHASES="all" RESUME="" LENIA="${LENIA:-}" SKIP_BUILD=0 DRY=0 NO_ARCHIVE=0 CLEAN=0 SUDO_NCU=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --machine) MACHINE="$2"; shift 2 ;;
@@ -27,10 +36,13 @@ while [ $# -gt 0 ]; do
     --skip-build) SKIP_BUILD=1; shift ;;
     --dry-run) DRY=1; shift ;;
     --no-archive) NO_ARCHIVE=1; shift ;;
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    --clean) CLEAN=1; shift ;;
+    --sudo-ncu) SUDO_NCU=1; shift ;;
+    -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
+if [ $CLEAN = 1 ] && [ -n "$RESUME" ]; then echo "--clean and --resume cannot be combined" >&2; exit 2; fi
 
 ALL_PHASES="build verify headline render profile ablation"
 KNOWN_PHASES="$ALL_PHASES extra"
@@ -38,7 +50,7 @@ declare -A PHASE_EXPS=(
   [verify]="baseline_verify tolerance_calibration fft_accuracy precision_accuracy"
   [headline]="all_defaults"
   [render]="demo_render render_gallery"
-  [ablation]="resident coalesced tiled zeroskip fft precision block_sweep"
+  [ablation]="all_combined resident coalesced tiled zeroskip fft precision block_sweep"
   [extra]="baseline_sweep crosscheck_chakazul"
 )
 # tag|experiment|kernel regex|launch count|kernel-name-base  (see run_official.ps1 for the reasoning)
@@ -53,8 +65,12 @@ PROFILE_TARGETS=(
   "fp16|profile_precision|conv_pair_lowp<__half2|15|demangled"
   "fp8|profile_precision|conv_pair_lowp<__nv_fp8x2|15|demangled"
   "fp4|profile_precision|conv_pair_lowp<__nv_fp4x2|15|demangled"
+  "all_fft32|profile_all|all_spectral_mul<float2|2|demangled"
+  "all_fft16|profile_all|all_spectral_mul<__half2|2|demangled"
+  "all_spatial32|profile_all|all_conv_spatial_fp32|3|function"
+  "all_spatial16|profile_all|all_conv_spatial_fp16|3|function"
 )
-REQUIRED_IMPLS="cpu_ref gpu_naive gpu_resident gpu_coalesced gpu_tiled gpu_zeroskip gpu_fft gpu_fp32 gpu_fp16 gpu_fp8 gpu_fp4"
+REQUIRED_IMPLS="cpu_ref gpu_naive gpu_resident gpu_coalesced gpu_tiled gpu_zeroskip gpu_fft gpu_fp32 gpu_fp16 gpu_fp8 gpu_fp4 gpu_all"
 
 SELECTED=""
 for p in $(echo "$PHASES" | tr ',;' '  '); do
@@ -80,6 +96,34 @@ else
   fi
   STAMP=$(date +%Y%m%d-%H%M%S)
   ROOT="$REPO/results/official/$MACHINE/$STAMP"
+fi
+
+# --clean: set old results aside (never deletes data) and force a from-scratch build.
+CLEAN_NOTE=""
+if [ $CLEAN = 1 ]; then
+  OLD="$REPO/results/scratch/old_runs/$STAMP"
+  if [ -d "$REPO/results/official/$MACHINE" ] || ls "$REPO"/results/scratch/official_"$MACHINE"_* >/dev/null 2>&1; then
+    if [ $DRY = 1 ]; then CLEAN_NOTE="would move results/official/$MACHINE and old archives to $(echo "$OLD" | sed "s|^$REPO/||")"
+    else
+      mkdir -p "$OLD"
+      if [ -d "$REPO/results/official/$MACHINE" ] && ! mv "$REPO/results/official/$MACHINE" "$OLD/"; then
+        echo "--clean: cannot move results/official/$MACHINE (files owned by root from an earlier sudo run?)" >&2
+        echo "         fix with: sudo chown -R \"\$USER\": results build    then run again" >&2
+        exit 1
+      fi
+      for f in "$REPO"/results/scratch/official_"$MACHINE"_*; do [ -e "$f" ] && mv "$f" "$OLD/"; done
+      CLEAN_NOTE="moved previous runs/archives of $MACHINE to $(echo "$OLD" | sed "s|^$REPO/||")"
+    fi
+  fi
+  case " $SELECTED " in
+    *" build "*)
+      if [ -d "$REPO/build/linux-release" ]; then
+        if [ $DRY = 1 ]; then CLEAN_NOTE="$CLEAN_NOTE; would delete build/linux-release"
+        elif ! rm -rf "$REPO/build/linux-release"; then
+          echo "--clean: cannot delete build/linux-release; fix with: sudo chown -R \"\$USER\": results build" >&2; exit 1
+        else CLEAN_NOTE="$CLEAN_NOTE; deleted build/linux-release (fresh build)"; fi
+      fi ;;
+  esac
 fi
 mkdir -p "$ROOT/env" "$ROOT/runs" "$ROOT/profile"
 LOG="$ROOT/run_official.log"
@@ -223,13 +267,16 @@ run_profiles() {
       [ -f "$dir/.done" ] && { add_result profile "ncu $tag" SKIPPED "" 0 "$dir" "already done"; continue; }
       [ $ncu_blocked = 1 ] && { add_result profile "ncu $tag" NO_PERMISSION "" 0 "$dir" "GPU counters blocked"; continue; }
       mkdir -p "$dir"; log "=== [profile] ncu $tag (kernels /$kern/, $count launches)"; t0=$(date +%s)
-      run_logged "$dir/ncu_log.txt" "$ncu" --set full --nvtx --nvtx-include "conv/" --kernel-name-base "$base" --kernel-name "regex:$kern" \
-        --launch-count "$count" --force-overwrite -o "$dir/report" "$LENIA_EXE" run "experiments/$exp.json" --out "$dir/run"; code=$?
+      run_logged "$dir/ncu_log.txt" ${NCU_PREFIX[@]+"${NCU_PREFIX[@]}"} "$ncu" --set full --nvtx --nvtx-include "conv/" \
+        --kernel-name-base "$base" --kernel-name "regex:$kern" --launch-count "$count" --force-overwrite \
+        -o "$dir/report" "$LENIA_EXE" run "experiments/$exp.json" --out "$dir/run"; code=$?
       [ $DRY = 1 ] && { add_result profile "ncu $tag" DRYRUN "" 0 "$dir"; continue; }
+      # files written by ncu/lenia as root go back to the invoking user
+      [ ${#NCU_PREFIX[@]} -gt 0 ] && sudo -n chown -R "$(id -u):$(id -g)" "$dir" 2>/dev/null
       if grep -q ERR_NVGPUCTRPERM "$dir/ncu_log.txt"; then
         ncu_blocked=1
-        log "ncu: no access to GPU performance counters (ERR_NVGPUCTRPERM). Run with sudo, or set"
-        log "     'options nvidia NVreg_RestrictProfilingToAdminUsers=0' and reboot; then --resume <this folder> --phases profile"
+        log "ncu: no access to GPU performance counters (ERR_NVGPUCTRPERM). Re-run the profile phase with --sudo-ncu:"
+        log "     scripts/run_official.sh --resume $(rel "$ROOT") --phases profile --sudo-ncu"
         add_result profile "ncu $tag" NO_PERMISSION $code $(( $(date +%s) - t0 )) "$dir" ERR_NVGPUCTRPERM; continue
       fi
       [ -f "$dir/report.ncu-rep" ] || { add_result profile "ncu $tag" NO_KERNELS $code $(( $(date +%s) - t0 )) "$dir" "no report (no matching kernels? UNSUPPORTED precision?)"; continue; }
@@ -249,7 +296,22 @@ make_archive() {
     --exclude='*.qdstrm' "$MACHINE/$STAMP" && log "archive: $(rel "$ARCHIVE") ($(du -h "$ARCHIVE" | cut -f1))"
 }
 
+# --sudo-ncu: ask for the password now (not an hour into the run) and keep the sudo ticket alive.
+NCU_PREFIX=() SUDO_KEEPALIVE=""
+setup_sudo_ncu() {
+  [ $SUDO_NCU = 1 ] || return 0
+  case " $SELECTED " in *" profile "*) ;; *) return 0 ;; esac
+  if [ "$(id -u)" = 0 ]; then log "--sudo-ncu: already root"; return 0; fi
+  [ $DRY = 1 ] && { log "--sudo-ncu: ncu would run via sudo"; return 0; }
+  log "--sudo-ncu: Nsight Compute needs root for GPU counters; sudo asks for your password once now"
+  sudo -v || { log "--sudo-ncu: sudo failed"; return 1; }
+  ( while kill -0 $$ 2>/dev/null; do sudo -n true 2>/dev/null; sleep 50; done ) & SUDO_KEEPALIVE=$!
+  # sudo resets PATH/LD_LIBRARY_PATH; pass them so ncu finds lenia's CUDA libraries
+  NCU_PREFIX=(sudo -n env "PATH=$PATH" "LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}")
+}
+
 finish() {
+  [ -n "$SUDO_KEEPALIVE" ] && kill "$SUDO_KEEPALIVE" 2>/dev/null
   stop_monitor; write_summary; make_archive
   local bad; bad=$(awk -F'\t' '$3 !~ /^(OK|SKIPPED|DRYRUN)/' "$RESULTS")
   log "finished in $(( ($(date +%s) - START) / 60 )) min. Summary: $(rel "$ROOT/SUMMARY.md")"
@@ -258,9 +320,13 @@ finish() {
 trap finish EXIT
 
 log "official run: machine=$MACHINE gpu='$GPU_NAME' phases=$SELECTED out=$(rel "$ROOT")$([ $DRY = 1 ] && echo ' [DRY RUN]')"
+[ -n "$CLEAN_NOTE" ] && log "--clean: ${CLEAN_NOTE#; }"
+setup_sudo_ncu || exit 1
 save_environment
 LENIA_EXE=""
-for c in "$LENIA" "build/linux-release/lenia"; do [ -n "$c" ] && [ -x "$c" ] && { LENIA_EXE=$(cd "$(dirname "$c")" && pwd)/$(basename "$c"); break; }; done
+if [ -n "$LENIA" ]; then  # an explicitly given binary must exist: never silently fall back to another one
+  if [ -x "$LENIA" ]; then LENIA_EXE=$(cd "$(dirname "$LENIA")" && pwd)/$(basename "$LENIA"); else LENIA_EXE="$LENIA"; fi
+elif [ -x build/linux-release/lenia ]; then LENIA_EXE="$REPO/build/linux-release/lenia"; fi
 case " $SELECTED " in *" build "*) do_build || { log "build failed: stopping"; exit 1; } ;; esac
 REST=$(echo "$SELECTED" | tr ' ' '\n' | grep -vx build | tr '\n' ' ')
 if [ -n "${REST// /}" ]; then

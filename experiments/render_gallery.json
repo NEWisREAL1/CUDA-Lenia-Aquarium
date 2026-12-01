@@ -1,6 +1,6 @@
 {
   "name": "render_gallery",
-  "description": "Rendered output for the report and slides. task0: presentation demo, gpu_fft 1024^2 x 600 steps (GIF + PNGs). task1..11: every implementation from the same tiled:mix 256^2 start, 300 steps, PNG at 0/30/100/300 + float32 dumps at 30/100/300, so the report can show side-by-side frames and |impl - cpu_ref| difference maps (FP32 variants look identical; FP8/FP4 visibly drift). render.csv gives mass/max per recorded step for a mass-over-time plot.",
+  "description": "Rendered output for the report and slides. task0: presentation demo, gpu_fft 1024^2 x 600 steps (GIF + PNGs). task1..12: every implementation (gpu_all: all four conv x prec variants) from the same tiled:mix 256^2 start, 300 steps, PNG at 0/30/100/300 + float32 dumps at 30/100/300, so the report can show side-by-side frames and |impl - cpu_ref| difference maps (FP32 variants look identical; FP8/FP4 visibly drift). render.csv gives mass/max per recorded step for a mass-over-time plot.",
   "defaults": {
     "preset": "presets/aquarium.json",
     "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
@@ -24,6 +24,8 @@
     { "type": "render", "impl": "gpu_fp32" },
     { "type": "render", "impl": "gpu_fp16", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
     { "type": "render", "impl": "gpu_fp8", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
-    { "type": "render", "impl": "gpu_fp4", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } }
+    { "type": "render", "impl": "gpu_fp4", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
+    { "type": "render", "impl": "gpu_all",
+      "knobs": { "gpu_all": { "conv": ["fft", "spatial"], "prec": ["fp32", "fp16"] } } }
   ]
 }

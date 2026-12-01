@@ -5,7 +5,7 @@ report needs, collected into ONE folder plus ONE zip to send back for analysis.
 
 Run from anywhere (the script cd's to the repo root). Works in Windows PowerShell 5.1 and pwsh 7:
 
-  powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1                     # everything
+  powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1 -Clean              # everything, clean slate
   powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1 -DryRun             # print the plan only
   powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1 -Phases verify,headline
   powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1 -Resume results\official\<machine>\<stamp>
@@ -17,11 +17,15 @@ Phases (in order): build, verify, headline, render, profile, ablation   (= "all"
   headline  all_defaults (cpu_ref + every GPU impl, 128^2..4096^2)  <- longest, CPU-bound
   render    demo_render, render_gallery (PNG/GIF/dumps for the report and the demo)
   profile   nsys timeline + ncu --set full of the conv kernels for every implementation
-  ablation  resident, coalesced, tiled, zeroskip, fft, precision, block_sweep
+  ablation  all_combined, resident, coalesced, tiled, zeroskip, fft, precision, block_sweep
 
 Before running: commit + push, pull on the lab machine, close other GPU apps, AC power and the
 "High performance" power plan. Expect roughly 1.5-3 h for everything. -Resume <dir> skips
 experiments already finished in that folder (e.g. after the lab session was cut short).
+-Clean moves this machine's previous runs and zips to results\scratch\old_runs\<time>\ (git-ignored)
+and deletes build\win-release so the binary is rebuilt from scratch.
+ncu needs GPU counter access: run as Administrator (or enable it for all users in the NVIDIA
+Control Panel > Developer > Manage GPU Performance Counters).
 
 Output: results\official\<machine>\<stamp>\{env,runs,profile}\ + SUMMARY.md + run_official.log,
 and results\scratch\official_<machine>_<stamp>.zip (no .nsys-rep/.ncu-rep/.sqlite) to send back.
@@ -33,8 +37,10 @@ param(
     [string]$Lenia = "",        # lenia.exe to use (default: the one this script builds)
     [switch]$SkipBuild,
     [switch]$DryRun,
-    [switch]$NoZip
+    [switch]$NoZip,
+    [switch]$Clean              # move this machine's old runs/zips to results\scratch\old_runs\, delete build\win-release
 )
+if ($Clean -and $Resume) { Write-Error "-Clean and -Resume cannot be combined"; exit 2 }
 
 $ErrorActionPreference = "Continue"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -51,7 +57,7 @@ $PhaseExperiments = @{
     "verify"   = @("baseline_verify", "tolerance_calibration", "fft_accuracy", "precision_accuracy")
     "headline" = @("all_defaults")
     "render"   = @("demo_render", "render_gallery")
-    "ablation" = @("resident", "coalesced", "tiled", "zeroskip", "fft", "precision", "block_sweep")
+    "ablation" = @("all_combined", "resident", "coalesced", "tiled", "zeroskip", "fft", "precision", "block_sweep")
     "extra"    = @("baseline_sweep", "crosscheck_chakazul")
 }
 # Nsight targets. ncu profiles the first <Count> matching launches inside the NVTX "conv" range
@@ -68,10 +74,15 @@ $ProfileTargets = @(
     @{ Tag = "fp32";      Exp = "profile_precision"; Kernel = "conv_pair_fp32";             Count = 15; Base = "function" },
     @{ Tag = "fp16";      Exp = "profile_precision"; Kernel = "conv_pair_lowp<__half2";     Count = 15; Base = "demangled" },
     @{ Tag = "fp8";       Exp = "profile_precision"; Kernel = "conv_pair_lowp<__nv_fp8x2";  Count = 15; Base = "demangled" },
-    @{ Tag = "fp4";       Exp = "profile_precision"; Kernel = "conv_pair_lowp<__nv_fp4x2";  Count = 15; Base = "demangled" }
+    @{ Tag = "fp4";       Exp = "profile_precision"; Kernel = "conv_pair_lowp<__nv_fp4x2";  Count = 15; Base = "demangled" },
+    # gpu_all: the custom kernels of each variant (its cuFFT kernels are in the nsys timeline)
+    @{ Tag = "all_fft32";     Exp = "profile_all"; Kernel = "all_spectral_mul<float2";  Count = 2; Base = "demangled" },
+    @{ Tag = "all_fft16";     Exp = "profile_all"; Kernel = "all_spectral_mul<__half2"; Count = 2; Base = "demangled" },
+    @{ Tag = "all_spatial32"; Exp = "profile_all"; Kernel = "all_conv_spatial_fp32";   Count = 3; Base = "function" },
+    @{ Tag = "all_spatial16"; Exp = "profile_all"; Kernel = "all_conv_spatial_fp16";   Count = 3; Base = "function" }
 )
 $RequiredImpls = @("cpu_ref", "gpu_naive", "gpu_resident", "gpu_coalesced", "gpu_tiled", "gpu_zeroskip",
-                   "gpu_fft", "gpu_fp32", "gpu_fp16", "gpu_fp8", "gpu_fp4")
+                   "gpu_fft", "gpu_fp32", "gpu_fp16", "gpu_fp8", "gpu_fp4", "gpu_all")
 
 $Selected = @()
 foreach ($p in ($Phases -split "[,;\s]+")) {
@@ -107,6 +118,33 @@ if ($Resume) {
     }
     $Stamp = (Get-Date).ToString("yyyyMMdd-HHmmss", $Inv)
     $Root = Join-Path $RepoRoot "results\official\$Machine\$Stamp"
+}
+
+# -Clean: set old results aside (never deletes data) and force a from-scratch build.
+$CleanNote = ""
+if ($Clean) {
+    $old = Join-Path $RepoRoot "results\scratch\old_runs\$Stamp"
+    $prev = Join-Path $RepoRoot "results\official\$Machine"
+    $zips = @(Get-ChildItem (Join-Path $RepoRoot "results\scratch\official_${Machine}_*") -ErrorAction SilentlyContinue)
+    if ((Test-Path $prev) -or $zips.Count -gt 0) {
+        if ($DryRun) { $CleanNote = "would move results\official\$Machine and old zips to results\scratch\old_runs\$Stamp" }
+        else {
+            New-Item -ItemType Directory -Force $old | Out-Null
+            try {
+                if (Test-Path $prev) { Move-Item $prev $old -ErrorAction Stop }
+                foreach ($z in $zips) { Move-Item $z.FullName $old -ErrorAction Stop }
+            } catch { Write-Error "-Clean: cannot move old results ($_). Close programs using them and retry."; exit 1 }
+            $CleanNote = "moved previous runs/zips of $Machine to results\scratch\old_runs\$Stamp"
+        }
+    }
+    $bdir = Join-Path $RepoRoot "build\win-release"
+    if ($Selected -contains "build" -and (Test-Path $bdir)) {
+        if ($DryRun) { $CleanNote += "; would delete build\win-release" }
+        else {
+            try { Remove-Item -Recurse -Force $bdir -ErrorAction Stop } catch { Write-Error "-Clean: cannot delete build\win-release ($_)"; exit 1 }
+            $CleanNote += "; deleted build\win-release (fresh build)"
+        }
+    }
 }
 foreach ($d in @($Root, "$Root\env", "$Root\runs", "$Root\profile")) { New-Item -ItemType Directory -Force $d | Out-Null }
 $LogFile = Join-Path $Root "run_official.log"
@@ -219,7 +257,11 @@ function Import-VsDevEnv {
 
 $script:LeniaExe = ""
 function Resolve-Lenia {
-    foreach ($c in @($Lenia, $env:LENIA, "build\win-release\lenia.exe", "build\vs\Release\lenia.exe")) {
+    # an explicitly given binary must exist: never silently fall back to another one
+    foreach ($c in @($Lenia, $env:LENIA)) {
+        if ($c) { if (Test-Path $c) { return (Resolve-Path $c).Path } else { return $c } }
+    }
+    foreach ($c in @("build\win-release\lenia.exe", "build\vs\Release\lenia.exe")) {
         if ($c -and (Test-Path $c)) { return (Resolve-Path $c).Path }
     }
     return ""
@@ -447,6 +489,7 @@ function New-ResultZip {
 # ------------------------------------------------------------------------------------------------
 $script:GitHead = ""; $script:GitDirtyNote = ""
 Log "official run: machine=$Machine gpu='$GpuName' phases=$($Selected -join ',') out=$(Rel $Root)$(if ($DryRun) { ' [DRY RUN]' })" Cyan
+if ($CleanNote) { Log ("-Clean: " + $CleanNote.TrimStart("; ")) }
 try {
     Save-Environment
     $script:LeniaExe = Resolve-Lenia

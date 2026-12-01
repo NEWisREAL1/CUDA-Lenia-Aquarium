@@ -123,24 +123,30 @@ check first: [results/official/README.md](results/official/README.md)). `results
 | `fft_accuracy.json` | error growth of `gpu_fft` (fp32/fp64 FFT) and `gpu_naive` vs `cpu_ref`, steps 1…100 (report only) |
 | `profile_fft.json` | small GPU-only run (512², 5 steps) for profiling `gpu_fft` |
 | `crosscheck_chakazul.json` | dumps for `scripts/crosscheck_chakazul.py` (validates `cpu_ref` itself) |
-| `all_defaults.json` | headline: `cpu_ref` + every GPU implementation at default knobs in one run, 128²…4096² |
-| `precision_accuracy.json` | FP32/16/8/4 × `accum` × `format` error vs `cpu_ref` at steps 1/10/30/100 (report only) |
+| `all_defaults.json` | headline: `cpu_ref` + every GPU implementation at default knobs (and all four `gpu_all` variants) in one run, 128²…4096² |
+| `all_combined.json` | `gpu_all` (fft/spatial × fp32/fp16) vs `gpu_naive` and the best `gpu_tiled` / `gpu_fft` settings |
+| `precision_accuracy.json` | FP32/16/8/4 × `accum` × `format` and the `gpu_all` variants: error vs `cpu_ref` at steps 1/10/30/100 (report only) |
 | `block_sweep.json` | thread-block shape sweep for `gpu_naive` / `gpu_coalesced` / `gpu_zeroskip` / `gpu_fp32` at 1024²–2048² |
 | `render_gallery.json` | `gpu_fft` 1024² × 600 demo GIF, plus every implementation from the same 256² start (PNGs + dumps at 30/100/300) |
-| `profile_tiled.json`, `profile_zeroskip.json`, `profile_precision.json` | small GPU-only runs (512², 5 steps) for profiling those implementations |
+| `profile_tiled.json`, `profile_zeroskip.json`, `profile_precision.json`, `profile_all.json` | small GPU-only runs (512², 5 steps) for profiling those implementations |
 
 ### Official run (everything for the report, one command)
 
 ```
-powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1     # Windows (finds MSVC itself)
-scripts/run_official.sh                                                 # Linux
+powershell -ExecutionPolicy Bypass -File scripts\run_official.ps1 -Clean     # Windows (finds MSVC itself)
+scripts/run_official.sh --clean --sudo-ncu                                     # Linux
 ```
 
-This builds Release and runs `ctest`. It then runs the verify, headline, render, Nsight profile
-(nsys + ncu) and ablation experiments, writes everything to `results/official/<machine>/<stamp>/`
-with a `SUMMARY.md`, and zips it. `-DryRun` prints the plan, `-Phases verify,headline` runs a subset,
-and `-Resume <folder>` continues an interrupted run. See [docs/benchmark_plan.md](docs/benchmark_plan.md)
-for what each experiment feeds in the report.
+This builds Release from scratch and runs `ctest`. It then runs the verify, headline, render, Nsight
+profile (nsys + ncu) and ablation experiments, writes everything to `results/official/<machine>/<stamp>/`
+with a `SUMMARY.md`, and archives it under `results/scratch/`. Options:
+
+- `--clean` / `-Clean` moves this machine's earlier runs and archives to `results/scratch/old_runs/` (git-ignored).
+- `--sudo-ncu` (Linux) runs only Nsight Compute as root, which GPU counters require, and asks for the password once at the start.
+- `--dry-run`, `--phases verify,headline` and `--resume <folder>` print the plan, run a subset, or continue an interrupted run.
+
+Over SSH, run it inside `tmux`. See [docs/benchmark_plan.md](docs/benchmark_plan.md) for what each
+experiment feeds in the report.
 
 ### Experiment files
 
