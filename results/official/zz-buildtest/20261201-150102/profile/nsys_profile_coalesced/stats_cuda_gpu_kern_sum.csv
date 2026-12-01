@@ -1,0 +1,4 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+99.3,158559518,90,1761772.4,1723520.0,831071,2921677,600791.2,"void lenia::<unnamed>::conv_soa_padded<(bool)0>(const float *, int, int, const float *, int, int, int, float *)"
+0.5,828030,6,138005.0,138053.0,137669,138149,180.7,"lenia::<unnamed>::growth_update_soa(const float *, const float *, lenia::CouplingTable, int, int, float *)"
+0.2,245480,6,40913.3,41873.0,38018,42113,1730.7,"lenia::<unnamed>::pack_halo_soa(const float *, float *, int, int, int, int, int)"

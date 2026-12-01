@@ -1,0 +1,37 @@
+{
+  "name": "all_defaults",
+  "description": "Headline comparison for the report: cpu_ref + every GPU implementation at its default knobs, in ONE run on ONE machine, size sweep 128^2..4096^2 on tiled:mix. Gives the runtime-vs-size and speedup figures and the stage breakdown. CPU caps match baseline_sweep.json; every GPU implementation gets the same caps, so GPU-vs-GPU comparisons are like for like. Final states are checked against gpu_naive at equal step counts.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [128, 256, 512, 1024, 2048, 4096]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["cpu_ref", "gpu_naive", "gpu_resident", "gpu_coalesced", "gpu_tiled", "gpu_zeroskip",
+                "gpu_fft", "gpu_fp32", "gpu_fp16", "gpu_fp8", "gpu_fp4"],
+      "steps": 100,
+      "warmup_runs": 1,
+      "warmup_steps": 10,
+      "repeats": 5,
+      "knobs": {
+        "gpu_naive": { "block": ["16x16"] },
+        "gpu_resident": { "block": ["16x16"], "pinned": [false], "transfer_every": [0] },
+        "gpu_coalesced": { "block": ["32x8"], "ldg": [false], "halo_pad": [true] },
+        "gpu_tiled": { "block": ["32x8"], "coarsen": ["2x2"], "fuse_src": [true], "const_w": [true] },
+        "gpu_zeroskip": { "block": ["16x16"], "mode": ["spans"], "threshold": ["0"] },
+        "gpu_fft": { "fft_prec": ["fp32"], "input": ["auto"], "inv_batch": ["auto"] },
+        "gpu_fp32": { "block": ["16x16"] },
+        "gpu_fp16": { "block": ["16x16"], "accum": ["fp16"] },
+        "gpu_fp8": { "block": ["16x16"], "accum": ["fp16"], "format": ["e4m3"] },
+        "gpu_fp4": { "block": ["16x16"], "accum": ["fp16"] }
+      },
+      "cpu_limits": { "steps_by_size": { "128": 20, "256": 10, "512": 5, "1024": 3, "2048": 2, "4096": 1 },
+                      "max_repeats_large": 3, "large_from": 1024, "max_size": 4096 },
+      "gpu_limits": { "steps_by_size": { "1024": 50, "2048": 20, "4096": 10 },
+                      "max_repeats_large": 3, "large_from": 2048 },
+      "check_against": "gpu_naive"
+    }
+  ]
+}

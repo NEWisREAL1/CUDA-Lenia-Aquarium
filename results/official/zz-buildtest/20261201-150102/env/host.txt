@@ -1,0 +1,7 @@
+﻿CPU: AMD Ryzen 7 5800H with Radeon Graphics         
+Cores/threads: 8/16
+Max clock MHz: 3201
+RAM GB: 15.3
+OS: Microsoft Windows 11 Home Single Language 10.0.26300 build 26300
+PowerShell: 5.1.26100.9818
+Power plan: Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)

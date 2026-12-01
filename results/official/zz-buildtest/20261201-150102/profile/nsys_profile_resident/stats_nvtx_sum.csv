@@ -1,0 +1,6 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Style,Range
+35.2,4659909,6,776651.5,419693.5,369774,2510049,851132.1,PushPop,:gpu_step
+29.1,3857821,6,642970.2,348673.0,303487,2097945,714793.1,PushPop,:conv
+20.4,2696840,2,1348420.0,1348420.0,867671,1829169,679881.8,PushPop,:resident_get_state
+12.5,1657934,2,828967.0,828967.0,659354,998580,239869.0,PushPop,:resident_set_state
+2.9,378119,6,63019.8,27828.0,21911,227503,81294.3,PushPop,:growth

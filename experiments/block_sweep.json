@@ -1,0 +1,26 @@
+{
+  "name": "block_sweep",
+  "description": "Thread-block shape sweep (work-to-thread mapping) for the one-thread-per-cell kernels at 1024^2 and 2048^2: gpu_naive (AoS), gpu_coalesced (SoA, halo_pad), gpu_zeroskip (spans) and gpu_fp32 (2 cells/thread). Shows how warp shape interacts with the memory layout. Shapes an implementation rejects are recorded, not fatal.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [1024, 2048]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["gpu_naive", "gpu_coalesced", "gpu_zeroskip", "gpu_fp32"],
+      "steps": 50,
+      "warmup_runs": 1,
+      "warmup_steps": 5,
+      "repeats": 5,
+      "knobs": {
+        "gpu_naive": { "block": ["8x8", "16x16", "32x8", "32x4", "64x4", "8x32"] },
+        "gpu_coalesced": { "block": ["8x8", "16x16", "32x8", "32x4", "64x4", "8x32"], "halo_pad": [true] },
+        "gpu_zeroskip": { "block": ["8x8", "16x16", "32x8", "32x4", "64x4", "8x32"], "mode": ["spans"] },
+        "gpu_fp32": { "block": ["8x8", "16x16", "32x8", "32x4", "64x4", "8x32"] }
+      },
+      "gpu_limits": { "steps_by_size": { "2048": 20 }, "max_repeats_large": 3, "large_from": 2048 }
+    }
+  ]
+}

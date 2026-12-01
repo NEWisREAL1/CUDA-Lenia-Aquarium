@@ -1,0 +1,165 @@
+[17324] lenia.exe@127.0.0.1
+  conv_naive(const float *, int, const float *, int, int, int, float *) (32, 32, 1)x(16, 16, 1), Device 0, CC 8.6, Invocations 15
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------- ------- -------
+    Metric Name          Metric Unit Minimum Maximum Average
+    -------------------- ----------- ------- ------- -------
+    Executed Ipc Active   inst/cycle    2.70    2.74    2.72
+    Executed Ipc Elapsed  inst/cycle    2.68    2.71    2.69
+    Issue Slots Busy               %   66.90   67.63   67.21
+    Issued Ipc Active     inst/cycle    2.70    2.74    2.72
+    SM Busy                        %   76.14   77.33   76.88
+    -------------------- ----------- ------- ------- -------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------ ------------ ------------
+    Metric Name             Metric Unit      Minimum      Maximum      Average
+    ----------------------- ----------- ------------ ------------ ------------
+    DRAM Frequency                  Ghz         5.48         5.48         5.48
+    SM Frequency                    Ghz         1.48         1.48         1.48
+    Elapsed Cycles                cycle 2,136,751.00 7,032,189.00 4,377,754.07
+    Memory Throughput                 %        54.85        56.73        55.86
+    DRAM Throughput                   %         0.52         1.63         0.95
+    Duration                         ms         1.44         4.74         2.95
+    L1/TEX Cache Throughput           %        55.34        57.40        56.49
+    L2 Cache Throughput               %         1.39         2.02         1.60
+    SM Active Cycles              cycle 2,115,692.85 6,948,584.65 4,327,840.43
+    Compute (SM) Throughput           %        76.14        77.33        76.88
+    ----------------------- ----------- ------------ ------------ ------------
+
+    Section: GPU and Memory Workload Distribution
+    -------------------------- ----------- -------------- -------------- --------------
+    Metric Name                Metric Unit        Minimum        Maximum        Average
+    -------------------------- ----------- -------------- -------------- --------------
+    Average DRAM Active Cycles       cycle     128,596.00     155,364.00     137,153.33
+    Total DRAM Elapsed Cycles        cycle  31,543,296.00 103,812,096.00  64,626,824.53
+    Average L1 Active Cycles         cycle   2,115,692.85   6,948,584.65   4,327,840.43
+    Total L1 Elapsed Cycles          cycle  42,704,990.00 140,598,680.00  87,549,211.33
+    Average L2 Active Cycles         cycle   1,010,401.31   2,290,110.75   1,592,587.11
+    Total L2 Elapsed Cycles          cycle  32,607,984.00 107,393,152.00  66,710,892.80
+    Average SM Active Cycles         cycle   2,115,692.85   6,948,584.65   4,327,840.43
+    Total SM Elapsed Cycles          cycle  42,704,990.00 140,598,680.00  87,549,211.33
+    Average SMSP Active Cycles       cycle   2,104,708.65   6,927,396.96   4,311,891.10
+    Total SMSP Elapsed Cycles        cycle 170,819,960.00 562,394,720.00 350,196,845.33
+    -------------------------- ----------- -------------- -------------- --------------
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- -------------- -------------- --------------
+    Metric Name                              Metric Unit        Minimum        Maximum        Average
+    ---------------------------------------- ----------- -------------- -------------- --------------
+    Local Memory Spilling Requests                  byte           0.00           0.00           0.00
+    Shared Memory Spilling Requests                 byte           0.00           0.00           0.00
+    Avg. Executed Instructions Per Scheduler        inst   1,440,563.20   4,717,158.40   2,940,149.76
+    Executed Instructions                           inst 115,245,056.00 377,372,672.00 235,211,980.80
+    Avg. Issued Instructions Per Scheduler          inst   1,440,629.61   4,717,224.90   2,940,216.12
+    Issued Instructions                             inst 115,250,369.00 377,377,992.00 235,217,289.53
+    ---------------------------------------- ----------- -------------- -------------- --------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                          1,024.00   1,024.00   1,024.00
+    Registers Per Thread             register/thread      40.00      40.00      40.00
+    Shared Memory Configuration Size           Kbyte       8.19       8.19       8.19
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block        byte/block       0.00       0.00       0.00
+    # SMs                                         SM      20.00      20.00      20.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 262,144.00 262,144.00 262,144.00
+    # TPCs                                                10.00      10.00      10.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           8.53       8.53       8.53
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s    0.91    2.86    1.66
+    Mem Busy                                          %   42.85   44.56   43.82
+    Max Bandwidth                                     %   54.85   56.73   55.86
+    L1/TEX Hit Rate                                   %   99.25   99.49   99.40
+    L2 Persisting Size                            Kbyte  393.22  393.22  393.22
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   83.59   92.53   89.04
+    Mem Pipes Busy                                    %   54.85   56.73   55.86
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   16.00   16.00   16.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block    8.00    8.00    8.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   89.39   92.45   91.17
+    Achieved Active Warps Per SM           warp   42.91   44.37   43.76
+    ------------------------------- ----------- ------- ------- -------
+
+    Section: PM Sampling
+    ------------------------- ----------- ------- ------- -------
+    Metric Name               Metric Unit Minimum Maximum Average
+    ------------------------- ----------- ------- ------- -------
+    Maximum Buffer Size             Mbyte    5.11    8.39    7.38
+    Maximum Sampling Interval          us    1.00    2.00    1.60
+    # Pass Groups                            3.00    3.00    3.00
+    ------------------------- ----------- ------- ------- -------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------- ------- -------
+    Metric Name                  Metric Unit Minimum Maximum Average
+    ---------------------------- ----------- ------- ------- -------
+    One or More Eligible                   %   67.84   68.69   68.22
+    Issued Warp Per Scheduler                   0.68    0.69    0.68
+    No Eligible                            %   31.31   32.16   31.78
+    Active Warps Per Scheduler          warp   10.78   11.14   10.98
+    Eligible Warps Per Scheduler        warp    4.32    4.54    4.43
+    ---------------------------- ----------- ------- ------- -------
+
+    Section: Source Counters
+    ------------------------- ----------- ------------ ------------ ------------
+    Metric Name               Metric Unit      Minimum      Maximum      Average
+    ------------------------- ----------- ------------ ------------ ------------
+    Branch Instructions Ratio           %         0.02         0.02         0.02
+    Branch Instructions              inst 2,244,608.00 6,455,296.00 4,199,765.33
+    Branch Efficiency                   %       100.00       100.00       100.00
+    Avg. Divergent Branches      branches         0.00         0.00         0.00
+    ------------------------- ----------- ------------ ------------ ------------
+
+    Section: Tile Statistics
+    ------------------------------- ----------- -------- -------- --------
+    Metric Name                     Metric Unit  Minimum  Maximum  Average
+    ------------------------------- ----------- -------- -------- --------
+    Block Size (Chosen by Compiler)               256.00   256.00   256.00
+    #Thread Blocks Launched                     1,024.00 1,024.00 1,024.00
+    #Tile Blocks Specified                      1,024.00 1,024.00 1,024.00
+    ------------------------------- ----------- -------- -------- --------
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------- ------- -------
+    Metric Name                              Metric Unit Minimum Maximum Average
+    ---------------------------------------- ----------- ------- ------- -------
+    Warp Cycles Per Issued Instruction             cycle   15.75   16.35   16.10
+    Warp Cycles Per Executed Instruction           cycle   15.75   16.35   16.10
+    Avg. Active Threads Per Warp                           32.00   32.00   32.00
+    Avg. Not Predicated Off Threads Per Warp               31.75   31.90   31.84
+    ---------------------------------------- ----------- ------- ------- -------
+
+  Note: The shown averages are calculated as the arithmetic mean of the metric values after the evaluation of the    
+  metrics for each individual kernel launch.                                                                         
+  If aggregating across varying launch configurations (like shared memory, cache config settings), the arithmetic    
+  mean can be misleading and looking at the individual results is recommended instead.                               
+

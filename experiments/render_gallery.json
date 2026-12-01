@@ -1,0 +1,29 @@
+{
+  "name": "render_gallery",
+  "description": "Rendered output for the report and slides. task0: presentation demo, gpu_fft 1024^2 x 600 steps (GIF + PNGs). task1..11: every implementation from the same tiled:mix 256^2 start, 300 steps, PNG at 0/30/100/300 + float32 dumps at 30/100/300, so the report can show side-by-side frames and |impl - cpu_ref| difference maps (FP32 variants look identical; FP8/FP4 visibly drift). render.csv gives mass/max per recorded step for a mass-over-time plot.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [256],
+    "steps": 300,
+    "gif": false,
+    "png_at": [0, 30, 100, 300],
+    "dump_at": [30, 100, 300]
+  },
+  "tasks": [
+    { "type": "render", "impl": "gpu_fft", "sizes": [1024], "steps": 600,
+      "gif": { "every": 4, "max_dim": 512, "delay_cs": 4 }, "png_at": [0, 200, 600], "dump_at": [] },
+
+    { "type": "render", "impl": "cpu_ref", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
+    { "type": "render", "impl": "gpu_naive" },
+    { "type": "render", "impl": "gpu_resident" },
+    { "type": "render", "impl": "gpu_coalesced" },
+    { "type": "render", "impl": "gpu_tiled" },
+    { "type": "render", "impl": "gpu_zeroskip" },
+    { "type": "render", "impl": "gpu_fft" },
+    { "type": "render", "impl": "gpu_fp32" },
+    { "type": "render", "impl": "gpu_fp16", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
+    { "type": "render", "impl": "gpu_fp8", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } },
+    { "type": "render", "impl": "gpu_fp4", "gif": { "every": 3, "max_dim": 256, "delay_cs": 4 } }
+  ]
+}

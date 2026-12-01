@@ -1,0 +1,22 @@
+==PROF== Connected to process 30012 (C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\build\win-release\lenia.exe)
+lenia run experiments\profile_fft.json -> C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_fft\run
+build Release (MSVC 19.51.36256.0), git 40d3b18 | device: NVIDIA GeForce RTX 3050 Ti Laptop GPU | cpu: AMD Ryzen 7 5800H with Radeon Graphics
+
+== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "regular_fft_r2c": 0%....50%....100% - 45 passes
+==PROF== Profiling "regular_fft": 0%....50%....100% - 45 passes
+==PROF== Profiling "spectral_mul": 0%....50%....100% - 45 passes
+==PROF== Profiling "regular_fft": 0%....50%....100% - 45 passes
+==PROF== Profiling "vector_fft_c2r": 0%....50%....100% - 45 passes
+==PROF== Profiling "regular_fft_r2c": 0%....50%....100% - 45 passes
+==PROF== Profiling "regular_fft": 0%....50%....100% - 45 passes
+==PROF== Profiling "spectral_mul": 0%....50%....100% - 45 passes
+==PROF== Profiling "regular_fft": 0%....50%....100% - 45 passes
+==PROF== Profiling "vector_fft_c2r": 0%....50%....100% - 45 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_fft        block=16x16;fft_prec=fp32;input=strided;inv_batch=15      5      1954.6055         0.0000            -            -
+
+done: C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_fft\run (0 failure(s))
+==PROF== Disconnected from process 30012
+==PROF== Report: C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_fft\report.ncu-rep

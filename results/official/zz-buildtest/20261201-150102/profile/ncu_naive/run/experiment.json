@@ -1,0 +1,12 @@
+{
+  "name": "profile_naive",
+  "description": "Small GPU-only run for scripts/profile_nsys and scripts/profile_ncu: gpu_naive at 512^2, a few steps.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [512]
+  },
+  "tasks": [
+    { "type": "bench", "impls": ["gpu_naive"], "steps": 5, "warmup_runs": 1, "warmup_steps": 1, "repeats": 1 }
+  ]
+}

@@ -1,0 +1,2 @@
+timestamp,experiment,task,git_hash,build_type,device,cc,device_mem_gb,impl,knobs,precision,scenario,nx,ny,steps,repeat,status,total_ms,per_step_ms,h2d_ms,conv_ms,growth_ms,d2h_ms,other_ms,compute_ms,steps_per_s,Mcells_per_s,Gtaps_per_s,check_against,check_max_abs,note
+2026-12-01T15:14:11,profile_naive,task0_bench,40d3b18,Release,NVIDIA GeForce RTX 3050 Ti Laptop GPU,8.6,4,gpu_naive,block=16x16,fp32,"tiled:mix,spacing=128",512,512,5,0,OK,273.9366,54.78732,3.99536,262.15021,0.72048001,5.6488321,1.0218,262.87069,18.252399,4.7847568,107.09721,,,

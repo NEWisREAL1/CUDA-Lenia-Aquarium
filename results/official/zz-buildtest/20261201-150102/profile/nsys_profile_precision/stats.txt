@@ -1,0 +1,67 @@
+Generating SQLite file C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite from C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.nsys-rep
+Processing [C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\nvtx_sum.py]... 
+
+ ** NVTX Range Summary (nvtx_sum):
+
+ Time (%)  Total Time (ns)  Instances   Avg (ns)    Med (ns)   Min (ns)  Max (ns)  StdDev (ns)   Style     Range  
+ --------  ---------------  ---------  ----------  ----------  --------  --------  -----------  -------  ---------
+     50.1        146824928         12  12235410.7  11947107.0  10845191  14645080    1159753.5  PushPop  :gpu_step
+     43.3        126998851         12  10583237.6  10428804.0   9934258  11762224     623370.6  PushPop  :download
+      3.7         10730193         12    894182.8    659670.0    503738   3446116     814487.5  PushPop  :conv    
+      2.4          7147565         12    595630.4    654424.5    241700    983781     245164.4  PushPop  :upload  
+      0.5          1333946         12    111162.2     88017.0     51768    221231      66979.5  PushPop  :growth  
+
+Processing [C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)   Med (ns)   Min (ns)  Max (ns)   StdDev (ns)           Name          
+ --------  ---------------  ---------  ----------  ---------  --------  ---------  -----------  -----------------------
+     57.5        206655548          3  68885182.7    34726.0     25258  206595564  119260688.7  cudaMemGetInfo         
+     36.8        132161293         26   5083126.7   801018.5     97416   11637217    5120502.4  cudaMemcpy             
+      2.3          8368310        192     43584.9    26771.0     13325    1347353      99611.4  cudaLaunchKernel       
+      1.2          4423097         32    138221.8      801.0       481     992703     281230.6  cudaFree               
+      0.8          3025361         96     31514.2    21045.5     10830     136139      26046.5  cudaEventRecord        
+      0.6          2217900          8    277237.5   247125.0     12984     454515     139462.4  cudaMalloc             
+      0.4          1605364          1   1605364.0  1605364.0   1605364    1605364          0.0  cuLibraryLoadData      
+      0.1           444806          1    444806.0   444806.0    444806     444806          0.0  cuLibraryUnload        
+      0.1           188944         48      3936.3     2710.5      1252      13616       2828.4  cudaEventSynchronize   
+      0.0           134412        192       700.1      451.0       290      10871        979.3  cuKernelGetName        
+      0.0            88428         16      5526.8     2870.5      1523      21712       6135.9  cudaEventCreate        
+      0.0            52199          4     13049.8    13520.5      8977      16181       3069.7  cudaDeviceSynchronize  
+      0.0            42020         16      2626.3     1593.0       971       8095       2334.0  cudaEventDestroy       
+      0.0            20439          1     20439.0    20439.0     20439      20439          0.0  cuCtxSynchronize       
+      0.0            14989          1     14989.0    14989.0     14989      14989          0.0  cuModuleGetLoadingMode 
+      0.0            10361          4      2590.3     2214.5      1884       4048       1003.6  cuLibraryGetKernel     
+      0.0             5671          5      1134.2     1212.0       361       1653        514.2  cudaGetDeviceProperties
+      0.0             1634          1      1634.0     1634.0      1634       1634          0.0  cuDeviceGetLuid        
+
+Processing [C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     49.9         59587627         90  662084.7  643880.0    325996   1156650     218193.0  lenia::<unnamed>::conv_pair_fp32(const float2 *, const float2 *, int, int, int, float2 *)           
+     48.8         58288352         90  647648.4  614215.0    309067   1101128     216246.0  void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, floa�
+      0.7           829279          6  138213.2  137893.0    136773    139845       1290.7  void lenia::<unnamed>::growth_update_pair<float2, float2>(const T1 *, const T2 *, lenia::CouplingTa�
+      0.6           736510          6  122751.7  122725.0    122117    123429        674.4  void lenia::<unnamed>::growth_update_pair<__half2, float2>(const T1 *, const T2 *, lenia::CouplingT�
+
+Processing [C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     52.0          5314723     12  442893.6  399982.5    242473    693273     211612.2  [CUDA memcpy Device-to-Host]
+     48.0          4911350     14  350810.7  244793.0      7393    635352     215903.2  [CUDA memcpy Host-to-Device]
+
+Processing [C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_precision\profile.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     28.449     14     2.032     1.573     0.046     3.146        1.124  [CUDA memcpy Host-to-Device]
+     28.312     12     2.359     2.359     1.573     3.146        0.821  [CUDA memcpy Device-to-Host]
+

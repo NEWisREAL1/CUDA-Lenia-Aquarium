@@ -1,0 +1,3 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+99.7,318185739,90,3535397.1,3556116.5,1437238,5860603,1201897.2,"lenia::conv_naive(const float *, int, const float *, int, int, int, float *)"
+0.3,833761,6,138960.2,139061.5,138149,139685,577.9,"lenia::growth_update(const float *, const float *, lenia::CouplingTable, int, int, float *)"

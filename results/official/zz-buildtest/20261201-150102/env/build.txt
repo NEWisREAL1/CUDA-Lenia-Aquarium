@@ -1,0 +1,62 @@
+[0/2] Re-checking globbed directories...
+[1/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\log.cpp.obj
+[2/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\compare.cpp.obj
+[3/46] Building CXX object CMakeFiles\lenia_lib.dir\src\core\rle.cpp.obj
+[4/46] Building CXX object CMakeFiles\lenia_lib.dir\src\core\kernel_bake.cpp.obj
+[5/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\csv.cpp.obj
+[6/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\state_io.cpp.obj
+[7/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\knobs.cpp.obj
+[8/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\image_io.cpp.obj
+[9/46] Building CXX object CMakeFiles\lenia_lib.dir\src\sim\registry.cpp.obj
+[10/46] Building CXX object CMakeFiles\lenia_lib.dir\src\impls\cpu_ref\cpu_ref.cpp.obj
+[11/46] Building CXX object CMakeFiles\test_conformance.dir\tests\test_conformance.cpp.obj
+[12/46] Building CXX object CMakeFiles\lenia_lib.dir\src\core\scenario.cpp.obj
+[13/46] Building CXX object CMakeFiles\test_cpu_invariants.dir\tests\test_cpu_invariants.cpp.obj
+[14/46] Building CXX object CMakeFiles\test_growth.dir\tests\test_growth.cpp.obj
+[15/46] Building CXX object CMakeFiles\lenia.dir\src\app\tasks_common.cpp.obj
+[16/46] Building CXX object CMakeFiles\lenia.dir\src\app\tasks_bench.cpp.obj
+[17/46] Building CXX object CMakeFiles\lenia.dir\src\app\tasks_render.cpp.obj
+[18/46] Building CXX object CMakeFiles\lenia.dir\src\app\tasks_verify.cpp.obj
+[19/46] Building CXX object CMakeFiles\test_kernel_bake.dir\tests\test_kernel_bake.cpp.obj
+[20/46] Building CXX object CMakeFiles\lenia.dir\src\app\main.cpp.obj
+[21/46] Building CXX object CMakeFiles\test_gpu_fft.dir\tests\test_gpu_fft.cpp.obj
+[22/46] Building CXX object CMakeFiles\test_rle.dir\tests\test_rle.cpp.obj
+[23/46] Building CXX object CMakeFiles\lenia_lib.dir\src\core\preset.cpp.obj
+[24/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\experiment.cpp.obj
+[25/46] Building CXX object CMakeFiles\lenia_lib.dir\src\util\device_info.cpp.obj
+[26/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_zeroskip\gpu_zeroskip.cu.obj
+gpu_zeroskip.cu
+tmpxft_000079e0_00000000-8_gpu_zeroskip.cudafe1.cpp
+[27/46] Building CXX object CMakeFiles\test_scenario.dir\tests\test_scenario.cpp.obj
+[28/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_tiled\gpu_tiled.cu.obj
+gpu_tiled.cu
+tmpxft_0000798c_00000000-8_gpu_tiled.cudafe1.cpp
+[29/46] Building CUDA object CMakeFiles\lenia_template_check.dir\src\impls\_template\gpu_template.cu.obj
+gpu_template.cu
+tmpxft_00001e74_00000000-8_gpu_template.cudafe1.cpp
+[30/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_resident\gpu_resident.cu.obj
+gpu_resident.cu
+tmpxft_000078d8_00000000-8_gpu_resident.cudafe1.cpp
+[31/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_fft\gpu_fft.cu.obj
+gpu_fft.cu
+tmpxft_00002b78_00000000-8_gpu_fft.cudafe1.cpp
+[32/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_naive\gpu_naive.cu.obj
+gpu_naive.cu
+tmpxft_000014c8_00000000-8_gpu_naive.cudafe1.cpp
+[33/46] Building CXX object CMakeFiles\test_utils.dir\tests\test_utils.cpp.obj
+[34/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_coalesced\gpu_coalesced.cu.obj
+gpu_coalesced.cu
+tmpxft_000075bc_00000000-8_gpu_coalesced.cudafe1.cpp
+[35/46] Building CUDA object CMakeFiles\lenia_lib.dir\src\impls\gpu_precision\gpu_precision.cu.obj
+gpu_precision.cu
+tmpxft_0000416c_00000000-8_gpu_precision.cudafe1.cpp
+[36/46] Linking CXX static library lenia_lib.lib
+[37/46] Linking CXX executable test_growth.exe
+[38/46] Linking CXX executable test_cpu_invariants.exe
+[39/46] Linking CXX executable test_gpu_fft.exe
+[40/46] Linking CXX executable test_conformance.exe
+[41/46] Linking CXX executable test_kernel_bake.exe
+[42/46] Linking CXX executable test_rle.exe
+[43/46] Linking CXX executable test_scenario.exe
+[44/46] Linking CXX executable lenia.exe
+[45/46] Linking CXX executable test_utils.exe

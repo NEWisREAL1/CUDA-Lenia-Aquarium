@@ -1,0 +1,27 @@
+==PROF== Connected to process 424 (C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\build\win-release\lenia.exe)
+lenia run experiments\profile_zeroskip.json -> C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_zeroskip\run
+build Release (MSVC 19.51.36256.0), git 40d3b18 | device: NVIDIA GeForce RTX 3050 Ti Laptop GPU | cpu: AMD Ryzen 7 5800H with Radeon Graphics
+
+== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 45 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0      5        27.7150         0.0000            -            -
+
+done: C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_zeroskip\run (0 failure(s))
+==PROF== Disconnected from process 424
+==PROF== Report: C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\ncu_zeroskip\report.ncu-rep

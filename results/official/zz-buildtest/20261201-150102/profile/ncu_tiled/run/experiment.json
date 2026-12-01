@@ -1,0 +1,20 @@
+{
+  "name": "profile_tiled",
+  "description": "Small GPU-only run for scripts/profile_nsys and scripts/profile_ncu: gpu_tiled (defaults) at 512^2, 5 steps.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [512]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["gpu_tiled"],
+      "steps": 5,
+      "warmup_runs": 1,
+      "warmup_steps": 1,
+      "repeats": 1,
+      "knobs": { "gpu_tiled": { "block": ["32x8"], "coarsen": ["2x2"], "fuse_src": [true], "const_w": [true] } }
+    }
+  ]
+}

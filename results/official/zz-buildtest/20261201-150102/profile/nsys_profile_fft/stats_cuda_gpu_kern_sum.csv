@@ -1,0 +1,10 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+23.2,2354935,15,156995.7,156998.0,156870,157126,79.6,"void vector_fft_r2c<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)1, (unsigned int)18, (padding_t)70, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)0, unsigned int, double>(kernel_arguments_t<T9>)"
+17.7,1793250,6,298875.0,298587.0,298027,300299,812.3,"void lenia::spectral_mul<float2, float>(const T1 *, const T2 *, lenia::FftSrcTable, int, int, unsigned long long, T1 *)"
+16.6,1679517,15,111967.8,111940.0,111621,112292,172.1,"void regular_fft<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)2, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, double, HostConfigPlaceholder>(kernel_arguments_t<T9>)"
+15.0,1520662,12,126721.8,126580.0,44705,208488,83834.9,"void regular_fft<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)4, (padding_t)14, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)"
+11.3,1142027,6,190337.8,190311.5,189959,190855,309.8,"void vector_fft_c2r<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)1, (unsigned int)32, (padding_t)70, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)0, unsigned int, float>(kernel_arguments_t<T9>)"
+8.2,832897,6,138816.2,138742.0,138597,139142,213.8,"lenia::growth_update(const float *, const float *, lenia::CouplingTable, int, int, float *)"
+4.8,487890,6,81315.0,81571.0,79715,82051,881.7,"void regular_fft_r2c<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)4, (padding_t)6, (twiddle_t)0, (loadstore_modifier_t)2, (layout_t)1, unsigned int, float, HostConfigPlaceholder>(kernel_arguments_t<T9>)"
+2.9,298700,15,19913.3,19905.0,19712,20385,163.4,"void lenia::fft_store_spectrum<float>(const double2 *, unsigned long long, double, T1 *, unsigned int *)"
+0.3,29729,15,1981.9,1984.0,1920,2080,46.0,"lenia::fft_embed_kernel(const double *, int, int, int, double *)"
