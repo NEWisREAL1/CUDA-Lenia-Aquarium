@@ -1,0 +1,18 @@
+==PROF== Connected to process 102258 (/mnt/local_disk_d/CUDA-Lenia-Aquarium/build/linux-release/lenia)
+lenia run experiments/profile_all.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_all_spatial16/run
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "all_conv_spatial_fp16": 0%....50%....100% - 40 passes
+==PROF== Profiling "all_conv_spatial_fp16": 0%....50%....100% - 40 passes
+==PROF== Profiling "all_conv_spatial_fp16": 0%....50%....100% - 41 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true      5         0.2137         0.0000            -            -
+   gpu_all        block=32x8;conv=fft;prec=fp16;pinned=true      5         0.3584         0.0000            -            -
+   gpu_all        block=32x8;conv=spatial;prec=fp32;pinned=true      5         1.5807         0.0000            -            -
+   gpu_all        block=32x8;conv=spatial;prec=fp16;pinned=true      5         0.8815         0.0000            -            -
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_all_spatial16/run (0 failure(s))
+==PROF== Disconnected from process 102258
+==PROF== Report: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_all_spatial16/report.ncu-rep

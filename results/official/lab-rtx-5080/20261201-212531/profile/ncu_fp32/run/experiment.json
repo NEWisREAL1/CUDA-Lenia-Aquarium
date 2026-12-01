@@ -1,0 +1,19 @@
+{
+  "name": "profile_precision",
+  "description": "Small GPU-only run for scripts/profile_nsys and scripts/profile_ncu: gpu_fp32 / gpu_fp16 / gpu_fp8 / gpu_fp4 (defaults) at 512^2, 5 steps each. Unsupported precisions on this GPU are recorded as UNSUPPORTED.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [512]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["gpu_fp32", "gpu_fp16", "gpu_fp8", "gpu_fp4"],
+      "steps": 5,
+      "warmup_runs": 1,
+      "warmup_steps": 1,
+      "repeats": 1
+    }
+  ]
+}

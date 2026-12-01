@@ -1,0 +1,28 @@
+==PROF== Connected to process 94059 (/mnt/local_disk_d/CUDA-Lenia-Aquarium/build/linux-release/lenia)
+lenia run experiments/profile_coalesced.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_coalesced/run
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "pack_halo_soa": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_soa_padded": 0%....50%....100% - 40 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_coalesced  block=32x8;halo_pad=true;ldg=false      5         4.6496         0.0000            -            -
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_coalesced/run (0 failure(s))
+==PROF== Disconnected from process 94059
+==PROF== Report: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_coalesced/report.ncu-rep

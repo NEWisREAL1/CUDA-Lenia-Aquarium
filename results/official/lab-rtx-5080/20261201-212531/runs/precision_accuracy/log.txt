@@ -1,0 +1,63 @@
+lenia run experiments/precision_accuracy.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/precision_accuracy
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_verify: verify 6 impl(s) vs cpu_ref, scenario tiled:mix,spacing=128, checkpoints 1 10 30 100, tolerance report
+-- 256x256: running reference cpu_ref ...
+   gpu_naive      block=16x16          step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=report  PASS
+   gpu_naive      block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=report  PASS
+   gpu_naive      block=16x16          step    30  max_abs=1.164e-04 @(49,88,c0) mean_abs=1.749e-07 rmse=2.288e-06 mass_rel=2.087e-07 nan_inf=0  tol=report  PASS
+   gpu_naive      block=16x16          step   100  max_abs=1.757e-04 @(251,69,c0) mean_abs=4.328e-07 rmse=4.849e-06 mass_rel=2.342e-06 nan_inf=0  tol=report  PASS
+   gpu_fp32       block=16x16          step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=report  PASS
+   gpu_fp32       block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=report  PASS
+   gpu_fp32       block=16x16          step    30  max_abs=1.164e-04 @(49,88,c0) mean_abs=1.749e-07 rmse=2.288e-06 mass_rel=2.087e-07 nan_inf=0  tol=report  PASS
+   gpu_fp32       block=16x16          step   100  max_abs=1.757e-04 @(251,69,c0) mean_abs=4.328e-07 rmse=4.849e-06 mass_rel=2.342e-06 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp16 step     1  max_abs=1.823e-03 @(58,60,c1) mean_abs=3.752e-06 rmse=3.670e-05 mass_rel=2.027e-05 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp16 step    10  max_abs=7.470e-03 @(60,200,c1) mean_abs=2.038e-05 rmse=2.134e-04 mass_rel=1.265e-04 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp16 step    30  max_abs=3.918e-02 @(173,37,c0) mean_abs=8.555e-05 rmse=9.140e-04 mass_rel=7.437e-05 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp16 step   100  max_abs=1.123e-01 @(3,54,c1) mean_abs=2.771e-04 rmse=2.987e-03 mass_rel=6.088e-04 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp32 step     1  max_abs=4.926e-04 @(73,75,c0) mean_abs=1.803e-06 rmse=1.858e-05 mass_rel=2.035e-06 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp32 step    10  max_abs=2.153e-03 @(72,175,c0) mean_abs=3.921e-06 rmse=4.050e-05 mass_rel=8.137e-06 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp32 step    30  max_abs=5.947e-03 @(81,185,c2) mean_abs=6.244e-06 rmse=6.451e-05 mass_rel=2.190e-05 nan_inf=0  tol=report  PASS
+   gpu_fp16       block=16x16;accum=fp32 step   100  max_abs=1.112e-02 @(78,180,c2) mean_abs=1.314e-05 rmse=1.411e-04 mass_rel=5.507e-05 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step     1  max_abs=7.398e-02 @(62,66,c1) mean_abs=2.314e-04 rmse=2.420e-03 mass_rel=1.265e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step    10  max_abs=2.175e-01 @(51,181,c0) mean_abs=5.149e-04 rmse=5.291e-03 mass_rel=1.353e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step    30  max_abs=5.106e-01 @(49,199,c0) mean_abs=1.289e-03 rmse=1.287e-02 mass_rel=1.701e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step   100  max_abs=1.000e+00 @(171,66,c0) mean_abs=5.235e-03 rmse=4.572e-02 mass_rel=6.924e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e5m2 step     1  max_abs=1.199e-01 @(177,63,c2) mean_abs=4.715e-04 rmse=4.829e-03 mass_rel=1.188e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e5m2 step    10  max_abs=4.403e-01 @(184,63,c0) mean_abs=8.973e-04 rmse=9.473e-03 mass_rel=3.941e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e5m2 step    30  max_abs=6.393e-01 @(42,70,c0) mean_abs=2.064e-03 rmse=1.985e-02 mass_rel=8.661e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e5m2 step   100  max_abs=1.000e+00 @(1,48,c0) mean_abs=1.021e-02 rmse=7.713e-02 mass_rel=1.188e-02 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e4m3 step     1  max_abs=6.885e-02 @(67,77,c1) mean_abs=2.310e-04 rmse=2.431e-03 mass_rel=9.953e-04 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e4m3 step    10  max_abs=2.175e-01 @(51,181,c0) mean_abs=4.928e-04 rmse=5.117e-03 mass_rel=7.466e-04 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e4m3 step    30  max_abs=5.000e-01 @(51,181,c0) mean_abs=1.283e-03 rmse=1.243e-02 mass_rel=2.757e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e4m3 step   100  max_abs=1.000e+00 @(171,66,c0) mean_abs=4.743e-03 rmse=4.211e-02 mass_rel=4.601e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e5m2 step     1  max_abs=1.250e-01 @(62,73,c0) mean_abs=4.763e-04 rmse=4.857e-03 mass_rel=8.773e-04 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e5m2 step    10  max_abs=4.227e-01 @(65,56,c0) mean_abs=9.431e-04 rmse=9.650e-03 mass_rel=3.452e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e5m2 step    30  max_abs=7.500e-01 @(65,208,c0) mean_abs=1.711e-03 rmse=1.703e-02 mass_rel=5.481e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp32;format=e5m2 step   100  max_abs=1.000e+00 @(0,50,c0) mean_abs=7.561e-03 rmse=6.610e-02 mass_rel=5.827e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step     1  max_abs=3.247e-01 @(191,80,c2) mean_abs=1.191e-03 rmse=1.214e-02 mass_rel=7.354e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step    10  max_abs=1.000e+00 @(200,65,c0) mean_abs=3.849e-03 rmse=3.694e-02 mass_rel=3.736e-02 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step    30  max_abs=1.000e+00 @(182,27,c0) mean_abs=1.198e-02 rmse=9.201e-02 mass_rel=3.956e-02 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step   100  max_abs=1.000e+00 @(148,2,c0) mean_abs=3.623e-02 rmse=1.793e-01 mass_rel=2.771e-01 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp32 step     1  max_abs=3.247e-01 @(191,80,c2) mean_abs=1.191e-03 rmse=1.214e-02 mass_rel=7.354e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp32 step    10  max_abs=1.000e+00 @(200,65,c0) mean_abs=3.848e-03 rmse=3.694e-02 mass_rel=3.736e-02 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp32 step    30  max_abs=1.000e+00 @(182,27,c0) mean_abs=1.220e-02 rmse=9.299e-02 mass_rel=3.956e-02 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp32 step   100  max_abs=1.000e+00 @(152,2,c0) mean_abs=4.378e-02 rmse=1.979e-01 mass_rel=8.735e-02 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step     1  max_abs=8.941e-07 @(183,45,c1) mean_abs=2.458e-09 rmse=2.460e-08 mass_rel=2.750e-08 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step    10  max_abs=8.941e-06 @(183,50,c0) mean_abs=1.614e-08 rmse=1.929e-07 mass_rel=1.322e-07 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step    30  max_abs=4.756e-05 @(173,37,c0) mean_abs=6.591e-08 rmse=8.792e-07 mass_rel=2.306e-07 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step   100  max_abs=6.165e-05 @(167,68,c0) mean_abs=1.416e-07 rmse=1.625e-06 mass_rel=2.581e-07 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp16;pinned=true step     1  max_abs=4.651e-03 @(61,69,c1) mean_abs=1.313e-05 rmse=1.298e-04 mass_rel=7.221e-05 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp16;pinned=true step    10  max_abs=2.271e-02 @(177,63,c0) mean_abs=5.271e-05 rmse=5.278e-04 mass_rel=2.976e-04 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp16;pinned=true step    30  max_abs=8.314e-02 @(169,35,c1) mean_abs=1.438e-04 rmse=1.600e-03 mass_rel=1.890e-04 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp16;pinned=true step   100  max_abs=3.189e-01 @(177,83,c1) mean_abs=7.476e-04 rmse=8.750e-03 mass_rel=1.832e-03 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp32;pinned=true step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp32;pinned=true step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp32;pinned=true step    30  max_abs=1.164e-04 @(49,88,c0) mean_abs=1.749e-07 rmse=2.288e-06 mass_rel=2.087e-07 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp32;pinned=true step   100  max_abs=1.757e-04 @(251,69,c0) mean_abs=4.328e-07 rmse=4.849e-06 mass_rel=2.342e-06 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp16;pinned=true step     1  max_abs=1.506e-03 @(192,50,c0) mean_abs=3.561e-06 rmse=3.475e-05 mass_rel=1.187e-05 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp16;pinned=true step    10  max_abs=5.205e-03 @(185,53,c0) mean_abs=1.210e-05 rmse=1.245e-04 mass_rel=5.425e-05 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp16;pinned=true step    30  max_abs=2.422e-02 @(173,52,c0) mean_abs=3.187e-05 rmse=4.169e-04 mass_rel=5.311e-05 nan_inf=0  tol=report  PASS
+   gpu_all        block=32x8;conv=spatial;prec=fp16;pinned=true step   100  max_abs=4.460e-02 @(60,180,c1) mean_abs=8.206e-05 rmse=8.826e-04 mass_rel=1.660e-04 nan_inf=0  tol=report  PASS
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/precision_accuracy (0 failure(s))

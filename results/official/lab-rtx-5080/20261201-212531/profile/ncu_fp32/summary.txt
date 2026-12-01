@@ -1,0 +1,154 @@
+[97253] lenia@127.0.0.1
+  unnamed>::conv_pair_fp32(const float2 *, const float2 *, int, int, int, float2 *) (16, 32, 1)x(16, 16, 1), Device 0, CC 12.0, Invocations 15
+    Section: Compute Workload Analysis
+    -------------------- ----------- ------- ------- -------
+    Metric Name          Metric Unit Minimum Maximum Average
+    -------------------- ----------- ------- ------- -------
+    Executed Ipc Active   inst/cycle    2.49    2.60    2.56
+    Executed Ipc Elapsed  inst/cycle    1.78    2.10    1.95
+    Issue Slots Busy               %   62.30   65.02   63.94
+    Issued Ipc Active     inst/cycle    2.49    2.60    2.56
+    SM Busy                        %   62.30   65.02   63.94
+    -------------------- ----------- ------- ------- -------
+
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ---------- ---------- ----------
+    Metric Name             Metric Unit    Minimum    Maximum    Average
+    ----------------------- ----------- ---------- ---------- ----------
+    DRAM Frequency                  Ghz      14.78      14.78      14.78
+    SM Frequency                    Ghz       2.18       2.24       2.22
+    Elapsed Cycles                cycle 154,175.00 465,848.00 300,872.00
+    Memory Throughput                 %      46.17      53.24      50.21
+    DRAM Throughput                   %       0.55       1.60       0.93
+    Duration                         us      70.14     207.36     134.85
+    L1/TEX Cache Throughput           %      60.99      69.77      65.75
+    L2 Cache Throughput               %       2.48       3.35       2.90
+    SM Active Cycles              cycle 125,184.94 347,529.83 230,092.00
+    Compute (SM) Throughput           %      45.47      52.56      49.92
+    ----------------------- ----------- ---------- ---------- ----------
+
+    Section: GPU and Memory Workload Distribution
+    -------------------------- ----------- ------------- -------------- --------------
+    Metric Name                Metric Unit       Minimum        Maximum        Average
+    -------------------------- ----------- ------------- -------------- --------------
+    Average DRAM Active Cycles       cycle     16,620.00      17,004.00      16,691.47
+    Total DRAM Elapsed Cycles        cycle  8,292,352.00  24,525,824.00  15,946,752.00
+    Average L1 Active Cycles         cycle    125,184.94     347,529.83     230,092.00
+    Total L1 Elapsed Cycles          cycle 12,773,580.00  38,769,960.00  25,444,939.20
+    Average L2 Active Cycles         cycle     59,576.69     156,507.06     106,637.50
+    Total L2 Elapsed Cycles          cycle  4,613,824.00  13,647,744.00   8,865,015.47
+    Average SM Active Cycles         cycle    125,184.94     347,529.83     230,092.00
+    Total SM Elapsed Cycles          cycle 12,773,580.00  38,769,960.00  25,444,939.20
+    Average SMSP Active Cycles       cycle    119,651.08     338,711.52     222,800.71
+    Total SMSP Elapsed Cycles        cycle 51,094,320.00 155,079,840.00 101,779,756.80
+    -------------------------- ----------- ------------- -------------- --------------
+
+    Section: Instruction Statistics
+    ---------------------------------------- ----------- ------------- ------------- -------------
+    Metric Name                              Metric Unit       Minimum       Maximum       Average
+    ---------------------------------------- ----------- ------------- ------------- -------------
+    Avg. Executed Instructions Per Scheduler        inst     77,994.67    224,609.52    147,440.56
+    Executed Instructions                           inst 26,206,208.00 75,468,800.00 49,540,027.73
+    Avg. Issued Instructions Per Scheduler          inst     77,994.67    224,609.52    147,440.56
+    Issued Instructions                             inst 26,206,208.00 75,468,800.00 49,540,027.73
+    ---------------------------------------- ----------- ------------- ------------- -------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Cluster Size                                           0.00       0.00       0.00
+    Grid Size                                            512.00     512.00     512.00
+    Registers Per Thread             register/thread      40.00      40.00      40.00
+    Shared Memory Configuration Size           Kbyte      16.38      16.38      16.38
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block        byte/block       0.00       0.00       0.00
+    # SMs                                         SM      84.00      84.00      84.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 131,072.00 131,072.00 131,072.00
+    # TPCs                                                42.00      42.00      42.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           1.02       1.02       1.02
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Memory Workload Analysis
+    -------------------- ----------- ------- ------- -------
+    Metric Name          Metric Unit Minimum Maximum Average
+    -------------------- ----------- ------- ------- -------
+    Memory Throughput        Gbyte/s    5.16   15.16    8.77
+    Mem Busy                       %   46.17   53.24   50.21
+    Max Bandwidth                  %   46.15   52.73   49.89
+    L1/TEX Hit Rate                %   98.64   99.12   98.89
+    L2 Compression Ratio                0.00    0.00    0.00
+    L2 Hit Rate                    %   72.63   86.33   81.02
+    Mem Pipes Busy                 %   45.47   52.56   49.66
+    -------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Max Active Clusters                 cluster    0.00    0.00    0.00
+    Max Cluster Size                      block    8.00    8.00    8.00
+    Overall GPU Occupancy                     %    0.00    0.00    0.00
+    Cluster Occupancy                         %    0.00    0.00    0.00
+    Block Limit Barriers                  block   24.00   24.00   24.00
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   78.22   91.16   86.15
+    Achieved Active Warps Per SM           warp   37.55   43.76   41.35
+    ------------------------------- ----------- ------- ------- -------
+
+    Section: PM Sampling
+    ------------------------- ----------- ------- ------- -------
+    Metric Name               Metric Unit Minimum Maximum Average
+    ------------------------- ----------- ------- ------- -------
+    Maximum Buffer Size             Mbyte   25.17   25.17   25.17
+    Dropped Samples                sample    0.00    0.00    0.00
+    Maximum Sampling Interval          us    1.00    1.00    1.00
+    # Pass Groups                            3.00    3.00    3.00
+    ------------------------- ----------- ------- ------- -------
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------- ------- -------
+    Metric Name                  Metric Unit Minimum Maximum Average
+    ---------------------------- ----------- ------- ------- -------
+    One or More Eligible                   %   64.76   66.96   66.14
+    Issued Warp Per Scheduler                   0.65    0.67    0.66
+    No Eligible                            %   33.04   35.24   33.86
+    Active Warps Per Scheduler          warp    9.92   11.22   10.67
+    Eligible Warps Per Scheduler        warp    2.85    3.30    3.03
+    ---------------------------- ----------- ------- ------- -------
+
+    Section: Source Counters
+    ------------------------- ----------- ---------- ------------ ------------
+    Metric Name               Metric Unit    Minimum      Maximum      Average
+    ------------------------- ----------- ---------- ------------ ------------
+    Branch Instructions Ratio           %       0.02         0.03         0.02
+    Branch Instructions              inst 569,344.00 1,490,944.00 1,060,317.87
+    Branch Efficiency                   %     100.00       100.00       100.00
+    Avg. Divergent Branches                     0.00         0.00         0.00
+    ------------------------- ----------- ---------- ------------ ------------
+
+    Section: Warp State Statistics
+    ---------------------------------------- ----------- ------- ------- -------
+    Metric Name                              Metric Unit Minimum Maximum Average
+    ---------------------------------------- ----------- ------- ------- -------
+    Warp Cycles Per Issued Instruction             cycle   15.10   16.92   16.13
+    Warp Cycles Per Executed Instruction           cycle   15.10   16.92   16.13
+    Avg. Active Threads Per Warp                           32.00   32.00   32.00
+    Avg. Not Predicated Off Threads Per Warp               31.23   31.77   31.59
+    ---------------------------------------- ----------- ------- ------- -------
+
+  Note: The shown averages are calculated as the arithmetic mean of the metric values after the evaluation of the    
+  metrics for each individual kernel launch.                                                                         
+  If aggregating across varying launch configurations (like shared memory, cache config settings), the arithmetic    
+  mean can be misleading and looking at the individual results is recommended instead.                               
+  This output mode is backwards compatible to the per-kernel summary output of nvprof                                
+

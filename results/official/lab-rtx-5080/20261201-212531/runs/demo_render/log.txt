@@ -1,0 +1,46 @@
+lenia run experiments/demo_render.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/demo_render
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_render: render gpu_naive, scenario tiled:mix,spacing=128, 300 steps
+   512x512 step     0  mass=(7638.1, 5524.1, 10244.4)  max=(1.000, 1.000, 1.000)  0.0 s
+   512x512 step    30  mass=(7598.2, 5485.5, 10124.3)  max=(1.000, 1.000, 1.000)  0.3 s
+   512x512 step    60  mass=(7539.5, 5376.9, 10249.1)  max=(1.000, 1.000, 1.000)  0.6 s
+   512x512 step    90  mass=(7539.2, 5479.5, 10165.8)  max=(1.000, 1.000, 1.000)  0.8 s
+   512x512 step   120  mass=(7579.6, 5521.0, 10105.9)  max=(1.000, 1.000, 1.000)  1.1 s
+   512x512 step   150  mass=(7573.0, 5440.1, 10080.9)  max=(1.000, 1.000, 1.000)  1.4 s
+   512x512 step   180  mass=(7484.7, 5441.5, 10189.9)  max=(1.000, 1.000, 1.000)  1.6 s
+   512x512 step   210  mass=(7574.4, 5492.7, 10149.9)  max=(1.000, 1.000, 1.000)  1.9 s
+   512x512 step   240  mass=(7599.3, 5458.4, 10111.4)  max=(1.000, 1.000, 1.000)  2.2 s
+   512x512 step   270  mass=(7525.5, 5438.1, 10155.4)  max=(1.000, 1.000, 1.000)  2.4 s
+   512x512 step   300  mass=(7717.6, 5536.5, 10192.5)  max=(1.000, 1.000, 1.000)  2.7 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/demo_render/task0_render_gpu_naive_512.gif (151 frames)
+
+== task1_render: render cpu_ref, scenario tiled:mix,spacing=128, 30 steps
+   128x128 step     0  mass=(473.4, 349.9, 573.3)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step     3  mass=(460.1, 333.5, 575.8)  max=(1.000, 1.000, 1.000)  0.3 s
+   128x128 step     6  mass=(454.6, 343.2, 571.9)  max=(1.000, 1.000, 1.000)  0.5 s
+   128x128 step     9  mass=(469.1, 348.7, 561.3)  max=(1.000, 1.000, 1.000)  0.7 s
+   128x128 step    12  mass=(465.7, 337.5, 557.4)  max=(1.000, 1.000, 1.000)  1.0 s
+   128x128 step    15  mass=(457.5, 340.2, 556.6)  max=(1.000, 1.000, 1.000)  1.2 s
+   128x128 step    18  mass=(466.8, 350.4, 549.8)  max=(1.000, 1.000, 1.000)  1.5 s
+   128x128 step    21  mass=(463.7, 338.1, 552.6)  max=(1.000, 1.000, 1.000)  1.7 s
+   128x128 step    24  mass=(453.8, 336.1, 558.4)  max=(1.000, 1.000, 1.000)  2.0 s
+   128x128 step    27  mass=(462.6, 351.4, 554.1)  max=(1.000, 1.000, 1.000)  2.2 s
+   128x128 step    30  mass=(468.4, 342.8, 553.9)  max=(1.000, 1.000, 1.000)  2.4 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/demo_render/task1_render_cpu_ref_128.gif (31 frames)
+
+== task2_render: render gpu_naive, scenario tiled:mix,spacing=128, 30 steps
+   128x128 step     0  mass=(473.4, 349.9, 573.3)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step     3  mass=(460.1, 333.5, 575.8)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step     6  mass=(454.6, 343.2, 571.9)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step     9  mass=(469.1, 348.7, 561.3)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    12  mass=(465.7, 337.5, 557.4)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    15  mass=(457.5, 340.2, 556.6)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    18  mass=(466.8, 350.4, 549.8)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    21  mass=(463.7, 338.1, 552.6)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    24  mass=(453.8, 336.1, 558.4)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    27  mass=(462.6, 351.4, 554.1)  max=(1.000, 1.000, 1.000)  0.0 s
+   128x128 step    30  mass=(468.4, 342.8, 553.9)  max=(1.000, 1.000, 1.000)  0.0 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/demo_render/task2_render_gpu_naive_128.gif (31 frames)
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/demo_render (0 failure(s))

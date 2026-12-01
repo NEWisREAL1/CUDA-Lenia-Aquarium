@@ -1,0 +1,27 @@
+==PROF== Connected to process 95491 (/mnt/local_disk_d/CUDA-Lenia-Aquarium/build/linux-release/lenia)
+lenia run experiments/profile_zeroskip.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_zeroskip/run
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 41 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+==PROF== Profiling "conv_zeroskip_spans": 0%....50%....100% - 40 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0      5         3.3500         0.0000            -            -
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_zeroskip/run (0 failure(s))
+==PROF== Disconnected from process 95491
+==PROF== Report: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_zeroskip/report.ncu-rep

@@ -1,0 +1,2 @@
+name, pci.bus_id, driver_version, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W], pcie.link.gen.max, pcie.link.width.max, compute_cap
+NVIDIA GeForce RTX 5080, 00000000:01:00.0, 595.99.02, 16303 MiB, 3105 MHz, 15001 MHz, 360.00 W, 5, 16, 12.0

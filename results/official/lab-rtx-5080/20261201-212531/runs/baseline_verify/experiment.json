@@ -1,0 +1,12 @@
+{
+  "name": "baseline_verify",
+  "description": "Every registered implementation vs cpu_ref (double) at 128^2 and 256^2, official checkpoints 1 and 10. Exit code != 0 on failure.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 }
+  },
+  "tasks": [
+    { "type": "verify", "impls": ["all"], "reference": "cpu_ref",
+      "sizes": [128, 256], "checkpoints": [1, 10], "tolerance": "auto" }
+  ]
+}

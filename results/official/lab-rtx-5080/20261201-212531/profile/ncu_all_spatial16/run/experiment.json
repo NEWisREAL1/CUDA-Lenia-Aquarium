@@ -1,0 +1,20 @@
+{
+  "name": "profile_all",
+  "description": "Small GPU-only run for scripts/profile_nsys and scripts/profile_ncu: gpu_all, all four conv x prec variants, at 512^2, 5 steps each.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [512]
+  },
+  "tasks": [
+    {
+      "type": "bench",
+      "impls": ["gpu_all"],
+      "steps": 5,
+      "warmup_runs": 1,
+      "warmup_steps": 1,
+      "repeats": 1,
+      "knobs": { "gpu_all": { "block": ["32x8"], "conv": ["fft", "spatial"], "prec": ["fp32", "fp16"], "pinned": [true] } }
+    }
+  ]
+}

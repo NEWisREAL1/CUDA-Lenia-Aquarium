@@ -1,0 +1,13 @@
+id               kind knobs            description
+cpu_ref          cpu  -                CPU reference: single thread, double precision, full-box spatial conv
+gpu_naive        gpu  block            Naive GPU: 1 thread/cell, AoS global memory, H2D/D2H every step
+gpu_tiled        gpu  block,coarsen,fuse_src,const_w Shared-memory tiled 2D conv: SMEM apron staging, RXxRY register blocking, src-channel fusion, const weights
+gpu_zeroskip     gpu  block,mode,threshold Warp-coherent zero-weight skipping (row-spans / compact taps / uniform branch)
+gpu_fp32         gpu  block            Precision study (FP32): SoA 2-cell/thread sliding-window pair conv, FP32 state/weights
+gpu_fp16         gpu  block,accum      Precision study (FP16): SoA __half2 state/weights, __hfma2 conv, 2x less memory/BW
+gpu_fp8          gpu  block,accum,format Precision study (FP8): SoA __nv_fp8x2 (e4m3/e5m2) state/weights, native cvt+__hfma2, 4x less BW
+gpu_fp4          gpu  block,accum      Precision study (FP4): SoA __nv_fp4x2_e2m1 (2/byte) state/weights, Blackwell cvt+__hfma2, 8x less BW
+gpu_resident     gpu  block,pinned,transfer_every Persistent VRAM residency: state stays on GPU across steps (AoS kernels)
+gpu_coalesced    gpu  block,halo_pad,ldg Coalesced memory access: planar SoA, warp-aligned blocks, __ldg, optional halo_pad
+gpu_all          gpu  block,conv,prec,pinned All optimizations combined: VRAM resident + planar SoA + FP16/FP32 + cuFFT or tiled+zeroskip
+gpu_fft          gpu  block,fft_prec,input,inv_batch cuFFT circular convolution: R2C x3, real-spectrum multiply, batched C2R into U planes

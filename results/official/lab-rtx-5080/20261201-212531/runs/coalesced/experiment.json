@@ -1,0 +1,40 @@
+{
+  "name": "coalesced",
+  "description": "Coalesced memory access (gpu_coalesced) vs gpu_naive: correctness at 128^2-256^2 and size sweep 128^2-4096^2 across block shape (16x16 vs 32x8) and halo_pad (false vs true).",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 },
+    "sizes": [128, 256, 512, 1024, 2048, 4096]
+  },
+  "tasks": [
+    {
+      "type": "verify",
+      "impls": ["gpu_coalesced"],
+      "reference": "cpu_ref",
+      "sizes": [128, 256],
+      "checkpoints": [1, 10],
+      "tolerance": "auto",
+      "knobs": {
+        "gpu_coalesced": { "block": ["16x16", "32x8"], "ldg": [false, true], "halo_pad": [false, true] }
+      }
+    },
+    {
+      "type": "bench",
+      "impls": ["gpu_naive", "gpu_coalesced"],
+      "steps": 100,
+      "warmup_runs": 1,
+      "warmup_steps": 10,
+      "repeats": 5,
+      "knobs": {
+        "gpu_naive": { "block": ["16x16"] },
+        "gpu_coalesced": { "block": ["16x16", "32x8"], "ldg": [false], "halo_pad": [false, true] }
+      },
+      "gpu_limits": {
+        "steps_by_size": { "1024": 50, "2048": 20, "4096": 10 },
+        "max_repeats_large": 3,
+        "large_from": 2048
+      },
+      "check_against": "gpu_naive"
+    }
+  ]
+}

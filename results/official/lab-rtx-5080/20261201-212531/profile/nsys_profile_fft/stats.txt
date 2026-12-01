@@ -1,0 +1,82 @@
+Generating SQLite file /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite from /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.nsys-rep
+Processing [/mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite] with [/opt/nvidia/nsight-systems/2024.6.2/host-linux-x64/reports/nvtx_sum.py]... 
+
+ ** NVTX Range Summary (nvtx_sum):
+
+ Time (%)  Total Time (ns)  Instances   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)   Style         Range      
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  -------  -----------------
+     38.4        2,783,039          6    463,839.8    470,310.5    438,345    470,977     12,942.3  PushPop  :gpu_step        
+     22.5        1,628,236          1  1,628,236.0  1,628,236.0  1,628,236  1,628,236          0.0  PushPop  :fft_bake_spectra
+     21.8        1,579,635          6    263,272.5    273,409.5    208,122    277,122     27,147.6  PushPop  :download        
+     12.4          895,618          6    149,269.7    157,121.5    125,416    159,350     14,362.4  PushPop  :upload          
+      1.9          136,468          6     22,744.7     19,822.5     16,622     35,316      6,994.3  PushPop  :conv            
+      1.7          120,387          6     20,064.5      8,180.5      6,312     81,684     30,216.8  PushPop  :growth          
+      0.6           45,577          6      7,596.2      6,252.0      5,190     11,592      2,784.9  PushPop  :fft_fwd         
+      0.4           30,157          6      5,026.2      4,799.0      4,208      6,692        892.2  PushPop  :fft_inv         
+      0.4           26,319          6      4,386.5      2,920.5      2,535     11,612      3,560.3  PushPop  :spectral_mul    
+
+Processing [/mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite] with [/opt/nvidia/nsight-systems/2024.6.2/host-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)     Med (ns)    Min (ns)    Max (ns)   StdDev (ns)                 Name               
+ --------  ---------------  ---------  ------------  -----------  ---------  ----------  ------------  ---------------------------------
+     87.7       59,900,847          4  14,975,211.8      7,323.5      4,238  59,881,962  29,937,833.6  cudaMemGetInfo                   
+      4.9        3,316,512         29     114,362.5     64,391.0      4,008     272,523      85,303.4  cudaMemcpy                       
+      2.3        1,586,346          1   1,586,346.0  1,586,346.0  1,586,346   1,586,346           0.0  cudaGetDeviceProperties_v2_v12000
+      1.7        1,129,786          8     141,223.3    137,293.5     92,725     221,617      40,507.7  cuModuleLoadData                 
+      1.2          828,161         10      82,816.1      2,720.5      1,603     496,725     170,162.9  cuMemcpyHtoD_v2                  
+      0.5          309,972         42       7,380.3      1,848.0      1,593     142,809      24,309.7  cudaLaunchKernel                 
+      0.4          304,746         24      12,697.8        747.0        110      48,942      17,967.6  cudaFree                         
+      0.3          224,749         10      22,474.9     21,915.5      1,452      45,576      14,075.2  cudaMalloc                       
+      0.3          187,053          8      23,381.6     17,032.0      9,598      81,935      23,945.7  cuModuleUnload                   
+      0.2          118,905         54       2,201.9      1,894.0      1,573       7,424         999.4  cuLaunchKernel                   
+      0.2          108,259         48       2,255.4      2,004.0      1,603       7,174         931.4  cudaEventRecord                  
+      0.1           72,727          2      36,363.5     36,363.5     29,365      43,362       9,897.4  cuMemAlloc_v2                    
+      0.1           53,111          2      26,555.5     26,555.5     25,288      27,823       1,792.5  cuMemFree_v2                     
+      0.1           47,741         16       2,983.8      1,918.5      1,673      16,020       3,527.2  cudaMemset                       
+      0.0           33,442          4       8,360.5      8,385.5      3,797      12,874       4,663.0  cuMemGetInfo_v2                  
+      0.0           28,795         24       1,199.8        616.0        240       4,619       1,375.0  cudaEventSynchronize             
+      0.0            3,766          8         470.8        246.0        180       2,164         685.0  cudaEventCreate                  
+      0.0            3,486          2       1,743.0      1,743.0      1,072       2,414         948.9  cudaDeviceSynchronize            
+      0.0            2,676          8         334.5        170.5        150       1,473         460.6  cudaEventDestroy                 
+      0.0            1,603          1       1,603.0      1,603.0      1,603       1,603           0.0  cuInit                           
+      0.0            1,383          1       1,383.0      1,383.0      1,383       1,383           0.0  cuModuleGetLoadingMode           
+      0.0              672          4         168.0        190.5         50         241          83.9  cuCtxSetCurrent                  
+
+Processing [/mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite] with [/opt/nvidia/nsight-systems/2024.6.2/host-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)  Med (ns)  Min (ns)  Max (ns)  StdDev (ns)                                                  Name                                                
+ --------  ---------------  ---------  --------  --------  --------  --------  -----------  ----------------------------------------------------------------------------------------------------
+     32.5          452,447         15  30,163.1  30,144.0    30,080    30,304         52.5  void regular_fft<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)2, (paddin…
+     25.3          352,125         15  23,475.0  23,455.0    23,392    23,840        108.7  void vector_fft_r2c<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)1, (unsigned int)18, (pa…
+     13.4          186,494          6  31,082.3  32,431.5    24,095    33,600      3,503.6  void lenia::spectral_mul<float2, float>(const T1 *, const T2 *, lenia::FftSrcTable, int, int, unsig…
+      9.7          135,360         12  11,280.0  11,232.0     5,824    17,024      5,617.2  void regular_fft<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)4, (paddin…
+      6.5           89,984          6  14,997.3  14,976.0    14,944    15,136         72.0  void vector_fft_c2r<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)1, (unsigned int)0, (pad…
+      5.1           70,495          6  11,749.2  11,695.5    11,584    12,128        193.5  lenia::growth_update(const float *, const float *, lenia::CouplingTable, int, int, float *)         
+      3.7           52,064          6   8,677.3   8,640.0     8,608     8,864        100.0  void regular_fft_r2c<(unsigned int)512, EPT<(unsigned int)8>, (unsigned int)8, (unsigned int)4, (pa…
+      2.9           40,160         15   2,677.3   2,656.0     2,656     2,752         31.2  void lenia::fft_store_spectrum<float>(const double2 *, unsigned long, double, T1 *, unsigned int *) 
+      0.9           12,608         15     840.5     832.0       800       928         42.7  lenia::fft_embed_kernel(const double *, int, int, int, double *)                                    
+
+Processing [/mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite] with [/opt/nvidia/nsight-systems/2024.6.2/host-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)           Operation          
+ --------  ---------------  -----  ---------  ---------  --------  --------  -----------  ----------------------------
+     65.4        1,407,385     32   43,980.8      704.0       256   428,286     93,037.6  [CUDA memcpy Host-to-Device]
+     33.5          721,918      7  103,131.1  118,847.0       608   125,408     45,274.6  [CUDA memcpy Device-to-Host]
+      1.1           23,904     16    1,494.0    1,568.0       256     1,760        334.5  [CUDA memset]               
+
+Processing [/mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/nsys_profile_fft/profile.sqlite] with [/opt/nvidia/nsight-systems/2024.6.2/host-linux-x64/reports/cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     31.457     16     1.966     2.097     0.000     2.097        0.524  [CUDA memset]               
+     30.030     32     0.938     0.012     0.000     6.812        1.743  [CUDA memcpy Host-to-Device]
+     18.874      7     2.696     3.146     0.000     3.146        1.189  [CUDA memcpy Device-to-Host]
+

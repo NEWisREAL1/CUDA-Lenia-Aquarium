@@ -1,0 +1,58 @@
+== build
+{
+  "build_type": "Release",
+  "cuda_archs": "native (120-real)",
+  "cuda_compiler": "NVIDIA 12.8.93",
+  "cuda_flags": "-O3 -DNDEBUG -lineinfo",
+  "cuda_toolkit": "12.8.93",
+  "cxx_compiler": "GNU 13.3.0",
+  "cxx_flags": "-O2 -DNDEBUG",
+  "generator": "Unix Makefiles",
+  "git_hash": "dc4ea33",
+  "git_state": "clean",
+  "ndebug": true,
+  "system": "Linux x86_64"
+}
+== host
+{
+  "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+  "logical_cores": 24,
+  "os": "Linux 7.0.0-43-generic x86_64"
+}
+== device
+{
+  "available": true,
+  "bus_width_bits": 256,
+  "clock_mhz": 2700,
+  "compute_capability": "12.0",
+  "device": 0,
+  "device_count": 1,
+  "driver_version": 13020,
+  "free_mem_mib_at_start": 15559,
+  "l2_kib": 65536,
+  "mem_clock_mhz": 15001,
+  "name": "NVIDIA GeForce RTX 5080",
+  "runtime_version": 12080,
+  "sm_count": 84,
+  "total_mem_mib": 15841
+}
+== preset aquarium (presets/aquarium.json)
+R=24 T=1 dt=1 kn=1 gn=1 kernels=15 creatures: limus gyrans lithos
+  k     r b              m      s      h src dst    rb   side     taps  nonzero    raw_sum    sum(norm)
+  0  0.87 1          0.220 0.0628   0.22   0   0    21     43     1849     1360   556.5577  1.000000000
+  1  0.52 1          0.351 0.1539   0.58   0   0    13     27      729      488   198.8288  1.000000000
+  2  0.58 1,1/4      0.177 0.0333   0.39   0   0    14     29      841      600   108.2167  1.000000000
+  3  0.89 0,1        0.126 0.0525   0.37   1   1    22     45     2025     1076   436.8326  1.000000000
+  4  0.78 1          0.437 0.0797   0.78   1   1    19     39     1521     1100   447.3638  1.000000000
+  5  0.79 3/4,1      0.234 0.0369   0.87   1   1    19     39     1521     1116   430.2235  1.000000000
+  6  1.00 1          0.179 0.0653   0.63   2   2    24     49     2401     1788   735.3121  1.000000000
+  7  0.64 1          0.489 0.1213   0.42   2   2    16     33     1089      748   301.1842  1.000000000
+  8  0.96 1          0.419 0.1775   0.91   2   2    24     49     2401     1668   677.6637  1.000000000
+  9  0.66 11/12,1    0.341 0.1388   0.45   0   1    16     33     1089      792   313.6266  1.000000000
+ 10  0.69 3/4,1      0.469 0.1054   0.60   0   2    17     35     1225      868   328.2031  1.000000000
+ 11  0.61 1,11/12    0.369 0.0721   0.78   1   0    15     31      961      672   256.5074  1.000000000
+ 12  0.81 1          0.219 0.0898   0.54   1   2    20     41     1681     1200   482.4385  1.000000000
+ 13  0.81 1/6,1      0.385 0.1102   0.55   2   0    20     41     1681     1200   381.9328  1.000000000
+ 14  0.71 1          0.208 0.0749   0.60   2   1    18     37     1369      916   370.6708  1.000000000
+taps/cell (full boxes) = 22383, nonzero taps/cell = 15592 (69.7%), max rb = 24 -> min grid 49
+sum of h per destination channel: c0=2.52 c1=3.07 c2=3.10

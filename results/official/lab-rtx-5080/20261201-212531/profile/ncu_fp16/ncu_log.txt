@@ -1,0 +1,30 @@
+==PROF== Connected to process 98269 (/mnt/local_disk_d/CUDA-Lenia-Aquarium/build/linux-release/lenia)
+lenia run experiments/profile_precision.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_fp16/run
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_bench: bench 4 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
+-- 512x512
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+==PROF== Profiling "void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)": 0%....50%....100% - 40 passes
+   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
+   gpu_fp32       block=16x16               5         1.9878         0.0000            -            -
+   gpu_fp16       block=16x16;accum=fp16      5         1.7050         0.0000            -            -
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3      5         1.8259         0.0000            -            -
+   gpu_fp4        block=16x16;accum=fp16      5         2.7716         0.0000            -            -
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_fp16/run (0 failure(s))
+==PROF== Disconnected from process 98269
+==PROF== Report: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/profile/ncu_fp16/report.ncu-rep

@@ -1,0 +1,56 @@
+lenia run experiments/baseline_verify.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/baseline_verify
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_verify: verify 12 impl(s) vs cpu_ref, scenario tiled:mix,spacing=128, checkpoints 1 10, tolerance auto
+-- 128x128: running reference cpu_ref ...
+   cpu_ref                             step     1  max_abs=0.000e+00 @(0,0,c0) mean_abs=0.000e+00 rmse=0.000e+00 mass_rel=0.000e+00 nan_inf=0  tol=1e-09  PASS
+   cpu_ref                             step    10  max_abs=0.000e+00 @(0,0,c0) mean_abs=0.000e+00 rmse=0.000e+00 mass_rel=0.000e+00 nan_inf=0  tol=1e-09  PASS
+   gpu_naive      block=16x16          step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_naive      block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_tiled      block=32x8;coarsen=2x2;fuse_src=true;const_w=true step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_tiled      block=32x8;coarsen=2x2;fuse_src=true;const_w=true step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0 step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0 step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_fp32       block=16x16          step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_fp32       block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_fp16       block=16x16;accum=fp16 step     1  max_abs=1.823e-03 @(58,60,c1) mean_abs=5.011e-06 rmse=4.354e-05 mass_rel=5.556e-05 nan_inf=0  tol=0.01  PASS
+   gpu_fp16       block=16x16;accum=fp16 step    10  max_abs=5.133e-03 @(59,79,c2) mean_abs=2.178e-05 rmse=2.019e-04 mass_rel=2.332e-04 nan_inf=0  tol=0.01  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step     1  max_abs=7.398e-02 @(62,66,c1) mean_abs=3.004e-04 rmse=2.774e-03 mass_rel=1.625e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step    10  max_abs=2.103e-01 @(71,61,c0) mean_abs=6.356e-04 rmse=5.781e-03 mass_rel=1.303e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step     1  max_abs=3.089e-01 @(77,62,c2) mean_abs=1.590e-03 rmse=1.417e-02 mass_rel=1.324e-02 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step    10  max_abs=1.000e+00 @(53,49,c2) mean_abs=4.760e-03 rmse=4.080e-02 mass_rel=5.326e-02 nan_inf=0  tol=report  PASS
+   gpu_resident   block=16x16;pinned=false;transfer_every=0 step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_resident   block=16x16;pinned=false;transfer_every=0 step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_coalesced  block=32x8;halo_pad=true;ldg=false step     1  max_abs=2.384e-06 @(52,65,c1) mean_abs=9.041e-09 rmse=7.807e-08 mass_rel=3.118e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_coalesced  block=32x8;halo_pad=true;ldg=false step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=6.416e-08 rmse=5.709e-07 mass_rel=1.897e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step     1  max_abs=1.043e-06 @(60,68,c1) mean_abs=3.616e-09 rmse=3.287e-08 mass_rel=5.747e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step    10  max_abs=4.172e-06 @(58,71,c1) mean_abs=1.556e-08 rmse=1.393e-07 mass_rel=7.644e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_fft        block=16x16;fft_prec=fp32;input=strided;inv_batch=15 step     1  max_abs=1.118e-06 @(61,65,c1) mean_abs=3.576e-09 rmse=3.353e-08 mass_rel=5.784e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_fft        block=16x16;fft_prec=fp32;input=strided;inv_batch=15 step    10  max_abs=5.245e-06 @(59,71,c1) mean_abs=1.636e-08 rmse=1.507e-07 mass_rel=7.313e-08 nan_inf=0  tol=0.0001  PASS
+-- 256x256: running reference cpu_ref ...
+   cpu_ref                             step     1  max_abs=0.000e+00 @(0,0,c0) mean_abs=0.000e+00 rmse=0.000e+00 mass_rel=0.000e+00 nan_inf=0  tol=1e-09  PASS
+   cpu_ref                             step    10  max_abs=0.000e+00 @(0,0,c0) mean_abs=0.000e+00 rmse=0.000e+00 mass_rel=0.000e+00 nan_inf=0  tol=1e-09  PASS
+   gpu_naive      block=16x16          step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_naive      block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_tiled      block=32x8;coarsen=2x2;fuse_src=true;const_w=true step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_tiled      block=32x8;coarsen=2x2;fuse_src=true;const_w=true step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0 step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_zeroskip   block=16x16;mode=spans;threshold=0 step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_fp32       block=16x16          step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_fp32       block=16x16          step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_fp16       block=16x16;accum=fp16 step     1  max_abs=1.823e-03 @(58,60,c1) mean_abs=3.752e-06 rmse=3.670e-05 mass_rel=2.027e-05 nan_inf=0  tol=0.01  PASS
+   gpu_fp16       block=16x16;accum=fp16 step    10  max_abs=7.470e-03 @(60,200,c1) mean_abs=2.038e-05 rmse=2.134e-04 mass_rel=1.265e-04 nan_inf=0  tol=0.01  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step     1  max_abs=7.398e-02 @(62,66,c1) mean_abs=2.314e-04 rmse=2.420e-03 mass_rel=1.265e-03 nan_inf=0  tol=report  PASS
+   gpu_fp8        block=16x16;accum=fp16;format=e4m3 step    10  max_abs=2.175e-01 @(51,181,c0) mean_abs=5.149e-04 rmse=5.291e-03 mass_rel=1.353e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step     1  max_abs=3.247e-01 @(191,80,c2) mean_abs=1.191e-03 rmse=1.214e-02 mass_rel=7.354e-03 nan_inf=0  tol=report  PASS
+   gpu_fp4        block=16x16;accum=fp16 step    10  max_abs=1.000e+00 @(200,65,c0) mean_abs=3.849e-03 rmse=3.694e-02 mass_rel=3.736e-02 nan_inf=0  tol=report  PASS
+   gpu_resident   block=16x16;pinned=false;transfer_every=0 step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_resident   block=16x16;pinned=false;transfer_every=0 step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_coalesced  block=32x8;halo_pad=true;ldg=false step     1  max_abs=2.414e-06 @(197,61,c1) mean_abs=6.811e-09 rmse=6.729e-08 mass_rel=2.629e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_coalesced  block=32x8;halo_pad=true;ldg=false step    10  max_abs=1.815e-05 @(61,74,c1) mean_abs=4.275e-08 rmse=4.424e-07 mass_rel=2.030e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step     1  max_abs=8.941e-07 @(183,45,c1) mean_abs=2.458e-09 rmse=2.460e-08 mass_rel=2.750e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_all        block=32x8;conv=fft;prec=fp32;pinned=true step    10  max_abs=8.941e-06 @(183,50,c0) mean_abs=1.614e-08 rmse=1.929e-07 mass_rel=1.322e-07 nan_inf=0  tol=0.0001  PASS
+   gpu_fft        block=16x16;fft_prec=fp32;input=strided;inv_batch=15 step     1  max_abs=8.941e-07 @(183,45,c1) mean_abs=2.458e-09 rmse=2.460e-08 mass_rel=2.750e-08 nan_inf=0  tol=0.0001  PASS
+   gpu_fft        block=16x16;fft_prec=fp32;input=strided;inv_batch=15 step    10  max_abs=8.941e-06 @(183,50,c0) mean_abs=1.614e-08 rmse=1.929e-07 mass_rel=1.322e-07 nan_inf=0  tol=0.0001  PASS
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/baseline_verify (0 failure(s))

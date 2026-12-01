@@ -1,0 +1,2 @@
+timestamp,experiment,task,git_hash,build_type,device,cc,device_mem_gb,impl,knobs,precision,scenario,nx,ny,steps,repeat,status,total_ms,per_step_ms,h2d_ms,conv_ms,growth_ms,d2h_ms,other_ms,compute_ms,steps_per_s,Mcells_per_s,Gtaps_per_s,check_against,check_max_abs,note
+2026-12-01T21:43:49,profile_naive,task0_bench,dc4ea33,Release,NVIDIA GeForce RTX 5080,12.0,15.47,gpu_naive,block=16x16,fp32,"tiled:mix,spacing=128",512,512,5,0,OK,32.081081,6.4162162,0.87497599,30.027488,0.068319999,0.96140799,0.111119,30.095808,155.8551,40.856479,914.49056,,,

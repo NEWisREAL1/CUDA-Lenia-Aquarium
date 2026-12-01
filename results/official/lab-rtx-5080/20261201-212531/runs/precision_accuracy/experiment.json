@@ -1,0 +1,24 @@
+{
+  "name": "precision_accuracy",
+  "description": "Accuracy side of the precision trade-off (report only, never fails): gpu_fp32/fp16/fp8/fp4 with every accum/format knob, and the four gpu_all conv x prec variants, vs cpu_ref at steps 1, 10, 30, 100 on 256^2. Pair with precision.json (speed) for a speed-vs-error plot. FP8 needs sm_89+, FP4 sm_100+ (UNSUPPORTED rows otherwise).",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 }
+  },
+  "tasks": [
+    {
+      "type": "verify",
+      "impls": ["gpu_naive", "gpu_fp32", "gpu_fp16", "gpu_fp8", "gpu_fp4", "gpu_all"],
+      "reference": "cpu_ref",
+      "sizes": [256],
+      "checkpoints": [1, 10, 30, 100],
+      "tolerance": "report",
+      "knobs": {
+        "gpu_fp16": { "accum": ["fp16", "fp32"] },
+        "gpu_fp8": { "accum": ["fp16", "fp32"], "format": ["e4m3", "e5m2"] },
+        "gpu_fp4": { "accum": ["fp16", "fp32"] },
+        "gpu_all": { "conv": ["fft", "spatial"], "prec": ["fp32", "fp16"] }
+      }
+    }
+  ]
+}

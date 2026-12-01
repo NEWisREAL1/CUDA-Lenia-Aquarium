@@ -1,0 +1,57 @@
+[  4%] Building CXX object CMakeFiles/lenia_lib.dir/src/core/kernel_bake.cpp.o
+[  4%] Building CXX object CMakeFiles/lenia_lib.dir/src/core/rle.cpp.o
+[  8%] Building CXX object CMakeFiles/lenia_lib.dir/src/core/scenario.cpp.o
+[  8%] Building CXX object CMakeFiles/lenia_lib.dir/src/core/preset.cpp.o
+[ 10%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/compare.cpp.o
+[ 13%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/csv.cpp.o
+[ 15%] Building CXX object CMakeFiles/lenia_lib.dir/src/sim/registry.cpp.o
+[ 17%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/device_info.cpp.o
+[ 21%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/experiment.cpp.o
+[ 21%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/image_io.cpp.o
+[ 23%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/knobs.cpp.o
+[ 26%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/state_io.cpp.o
+[ 28%] Building CXX object CMakeFiles/lenia_lib.dir/src/impls/cpu_ref/cpu_ref.cpp.o
+[ 32%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_all/gpu_all.cu.o
+[ 30%] Building CXX object CMakeFiles/lenia_lib.dir/src/util/log.cpp.o
+[ 36%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_naive/gpu_naive.cu.o
+[ 39%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_coalesced/gpu_coalesced.cu.o
+[ 39%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_fft/gpu_fft.cu.o
+[ 41%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_precision/gpu_precision.cu.o
+[ 43%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_resident/gpu_resident.cu.o
+[ 45%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_zeroskip/gpu_zeroskip.cu.o
+[ 47%] Building CUDA object CMakeFiles/lenia_lib.dir/src/impls/gpu_tiled/gpu_tiled.cu.o
+[ 50%] Linking CXX static library liblenia_lib.a
+[ 50%] Built target lenia_lib
+[ 52%] Building CXX object CMakeFiles/test_cpu_invariants.dir/tests/test_cpu_invariants.cpp.o
+[ 56%] Building CXX object CMakeFiles/test_rle.dir/tests/test_rle.cpp.o
+[ 56%] Building CXX object CMakeFiles/test_gpu_fft.dir/tests/test_gpu_fft.cpp.o
+[ 58%] Building CXX object CMakeFiles/test_scenario.dir/tests/test_scenario.cpp.o
+[ 60%] Building CUDA object CMakeFiles/lenia_template_check.dir/src/impls/_template/gpu_template.cu.o
+[ 63%] Building CXX object CMakeFiles/test_growth.dir/tests/test_growth.cpp.o
+[ 65%] Building CXX object CMakeFiles/lenia.dir/src/app/main.cpp.o
+[ 67%] Building CXX object CMakeFiles/test_conformance.dir/tests/test_conformance.cpp.o
+[ 73%] Building CXX object CMakeFiles/lenia.dir/src/app/tasks_render.cpp.o
+[ 73%] Building CXX object CMakeFiles/test_utils.dir/tests/test_utils.cpp.o
+[ 73%] Building CXX object CMakeFiles/test_kernel_bake.dir/tests/test_kernel_bake.cpp.o
+[ 76%] Building CXX object CMakeFiles/lenia.dir/src/app/tasks_bench.cpp.o
+[ 80%] Building CXX object CMakeFiles/lenia.dir/src/app/tasks_verify.cpp.o
+[ 80%] Building CXX object CMakeFiles/lenia.dir/src/app/tasks_common.cpp.o
+[ 82%] Linking CXX executable test_growth
+[ 82%] Built target test_growth
+[ 84%] Linking CXX executable test_kernel_bake
+[ 84%] Built target test_kernel_bake
+[ 86%] Linking CXX executable test_rle
+[ 86%] Built target test_rle
+[ 89%] Linking CXX executable test_cpu_invariants
+[ 91%] Linking CXX executable test_conformance
+[ 91%] Built target test_cpu_invariants
+[ 91%] Built target test_conformance
+[ 93%] Linking CXX executable test_gpu_fft
+[ 93%] Built target test_gpu_fft
+[ 95%] Linking CXX executable test_scenario
+[ 95%] Built target test_scenario
+[ 95%] Built target lenia_template_check
+[ 97%] Linking CXX executable lenia
+[ 97%] Built target lenia
+[100%] Linking CXX executable test_utils
+[100%] Built target test_utils

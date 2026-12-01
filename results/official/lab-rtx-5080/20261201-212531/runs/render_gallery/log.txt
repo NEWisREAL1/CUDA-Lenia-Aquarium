@@ -1,0 +1,123 @@
+lenia run experiments/render_gallery.json -> /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery
+build Release (GNU 13.3.0), git dc4ea33 | device: NVIDIA GeForce RTX 5080 | cpu: AMD Ryzen 9 9900X 12-Core Processor
+
+== task0_render: render gpu_fft, scenario tiled:mix,spacing=128, 600 steps
+   1024x1024 step     0  mass=(30565.2, 22081.5, 41191.6)  max=(1.000, 1.000, 1.000)  0.0 s
+   1024x1024 step    60  mass=(30196.7, 21518.7, 41251.9)  max=(1.000, 1.000, 1.000)  0.3 s
+   1024x1024 step   120  mass=(30342.2, 22067.4, 40675.7)  max=(1.000, 1.000, 1.000)  0.5 s
+   1024x1024 step   180  mass=(29977.5, 21766.7, 41001.4)  max=(1.000, 1.000, 1.000)  0.8 s
+   1024x1024 step   240  mass=(30424.6, 21829.9, 40694.4)  max=(1.000, 1.000, 1.000)  1.0 s
+   1024x1024 step   300  mass=(31370.2, 21335.6, 44342.5)  max=(1.000, 1.000, 1.000)  1.3 s
+   1024x1024 step   360  mass=(30115.3, 21380.8, 41429.9)  max=(1.000, 1.000, 1.000)  1.5 s
+   1024x1024 step   420  mass=(30905.5, 20445.0, 43290.2)  max=(1.000, 1.000, 1.000)  1.8 s
+   1024x1024 step   480  mass=(29103.7, 20535.1, 40171.3)  max=(1.000, 1.000, 1.000)  2.0 s
+   1024x1024 step   540  mass=(20307.6, 13678.7, 31250.7)  max=(1.000, 1.000, 1.000)  2.3 s
+   1024x1024 step   600  mass=(19294.1, 12998.9, 28948.6)  max=(1.000, 1.000, 1.000)  2.5 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery/task0_render_gpu_fft_1024.gif (151 frames)
+
+== task1_render: render cpu_ref, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  12.4 s
+   256x256 step    60  mass=(1875.3, 1341.4, 2498.4)  max=(1.000, 1.000, 1.000)  24.4 s
+   256x256 step    90  mass=(1874.0, 1373.3, 2480.8)  max=(1.000, 1.000, 1.000)  36.4 s
+   256x256 step   120  mass=(1888.9, 1384.4, 2463.4)  max=(1.000, 1.000, 1.000)  48.5 s
+   256x256 step   150  mass=(1887.4, 1355.7, 2459.5)  max=(1.000, 1.000, 1.000)  60.6 s
+   256x256 step   180  mass=(1860.8, 1359.7, 2487.3)  max=(1.000, 1.000, 1.000)  72.8 s
+   256x256 step   210  mass=(1886.1, 1379.5, 2475.1)  max=(1.000, 1.000, 1.000)  85.0 s
+   256x256 step   240  mass=(1894.2, 1365.3, 2464.9)  max=(1.000, 1.000, 1.000)  97.2 s
+   256x256 step   270  mass=(1872.1, 1354.3, 2479.3)  max=(1.000, 1.000, 1.000)  109.3 s
+   256x256 step   300  mass=(1978.7, 1347.5, 2664.1)  max=(1.000, 1.000, 1.000)  121.5 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery/task1_render_cpu_ref_256.gif (101 frames)
+
+== task2_render: render gpu_naive, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.7 s
+
+== task3_render: render gpu_resident, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.7 s
+
+== task4_render: render gpu_coalesced, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.5 s
+
+== task5_render: render gpu_tiled, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.2 s
+
+== task6_render: render gpu_zeroskip, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.4 s
+
+== task7_render: render gpu_fft, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.7, 1347.5, 2664.1)  max=(1.000, 1.000, 1.000)  0.1 s
+
+== task8_render: render gpu_fp32, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.2 s
+
+== task9_render: render gpu_fp16, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.2, 1371.4, 2467.8)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    60  mass=(1875.0, 1341.9, 2497.6)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step    90  mass=(1873.3, 1374.1, 2479.4)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   120  mass=(1888.3, 1384.3, 2463.4)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   150  mass=(1884.4, 1356.3, 2457.7)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   180  mass=(1864.9, 1350.3, 2488.8)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   210  mass=(1876.5, 1378.2, 2477.4)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   240  mass=(1890.6, 1381.3, 2462.0)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   270  mass=(1881.2, 1351.7, 2472.6)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   300  mass=(1984.9, 1312.5, 2552.3)  max=(1.000, 1.000, 1.000)  0.3 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery/task9_render_gpu_fp16_256.gif (101 frames)
+
+== task10_render: render gpu_fp8, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.6, 1384.7, 2508.9)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1892.0, 1373.6, 2470.3)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    60  mass=(1876.4, 1346.1, 2495.0)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step    90  mass=(1880.9, 1387.5, 2473.4)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   120  mass=(1890.8, 1378.2, 2480.4)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   150  mass=(1892.2, 1349.1, 2483.5)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   180  mass=(1873.0, 1371.6, 2474.7)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   210  mass=(1884.7, 1387.8, 2478.5)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   240  mass=(1896.4, 1361.4, 2479.0)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   270  mass=(1876.2, 1349.7, 2480.9)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   300  mass=(2000.6, 1376.0, 2630.0)  max=(1.000, 1.000, 1.000)  0.3 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery/task10_render_gpu_fp8_256.gif (101 frames)
+
+== task11_render: render gpu_fp4, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1910.3, 1389.7, 2510.7)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1956.2, 1373.8, 2565.7)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    60  mass=(1950.5, 1369.8, 2551.0)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step    90  mass=(1947.4, 1283.3, 2875.6)  max=(1.000, 1.000, 1.000)  0.1 s
+   256x256 step   120  mass=(1475.5, 1014.5, 1979.9)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   150  mass=(1462.8, 1016.5, 1977.7)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   180  mass=(1463.7, 1013.9, 1967.8)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step   210  mass=(1477.8, 1021.5, 1984.7)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   240  mass=(1454.4, 1012.7, 1971.7)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   270  mass=(1461.6, 1013.4, 1961.2)  max=(1.000, 1.000, 1.000)  0.3 s
+   256x256 step   300  mass=(1470.9, 1019.1, 1982.3)  max=(1.000, 1.000, 1.000)  0.4 s
+   wrote /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery/task11_render_gpu_fp4_256.gif (101 frames)
+
+== task12_render: render gpu_all, scenario tiled:mix,spacing=128, 300 steps
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.7, 1347.5, 2664.1)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.5, 1371.1, 2467.6)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1915.2, 1311.2, 2675.4)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.3, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1978.8, 1347.5, 2664.2)  max=(1.000, 1.000, 1.000)  0.2 s
+   256x256 step     0  mass=(1906.3, 1384.8, 2507.5)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step    30  mass=(1894.3, 1371.2, 2468.0)  max=(1.000, 1.000, 1.000)  0.0 s
+   256x256 step   300  mass=(1980.8, 1345.3, 2662.1)  max=(1.000, 1.000, 1.000)  0.1 s
+
+done: /mnt/local_disk_d/CUDA-Lenia-Aquarium/results/official/lab-rtx-5080/20261201-212531/runs/render_gallery (0 failure(s))
