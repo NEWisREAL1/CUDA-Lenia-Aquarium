@@ -108,7 +108,10 @@ write_summary() {
 }
 add_result() {  # phase step status exit seconds path [note]
   local mins; mins=$(awk -v s="$5" 'BEGIN { printf "%.1f", s / 60 }')
-  # no empty fields: `read` with a tab IFS would merge them
+  # a rerun (--resume) replaces the step's old row; no empty fields: `read` with a tab IFS would merge them
+  if [ "$3" != SKIPPED ]; then
+    awk -F'\t' -v p="$1" -v s="$2" '!($1 == p && $2 == s)' "$RESULTS" > "$RESULTS.tmp" && mv "$RESULTS.tmp" "$RESULTS"
+  fi
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "${4:--}" "$mins" "$6" "${7:--}" >> "$RESULTS"
   log "  -> $1 $2: $3 (exit $4, $mins min) ${7:-}"
   write_summary

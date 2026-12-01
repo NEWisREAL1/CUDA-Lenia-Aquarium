@@ -1,3 +1,0 @@
-Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
-97.4,31057631,18,1725423.9,1819011.5,1288880,2070701,328641.0,"void lenia::<unnamed>::conv_tiled_fused<(int)2, (int)2>(const float *, int, int, int, int, int, lenia::<unnamed>::KernelGroupDesc)"
-2.6,824446,6,137407.7,137397.0,137157,137669,193.5,"lenia::growth_update(const float *, const float *, lenia::CouplingTable, int, int, float *)"

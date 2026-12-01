@@ -1,9 +1,0 @@
-lenia run experiments\profile_coalesced.json -> C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_coalesced\run
-build Release (MSVC 19.51.36256.0), git 40d3b18 | device: NVIDIA GeForce RTX 3050 Ti Laptop GPU | cpu: AMD Ryzen 7 5800H with Radeon Graphics
-
-== task0_bench: bench 1 impl(s), scenario tiled:mix,spacing=128, 5 steps x 1 repeats (+1 warm-up)
--- 512x512
-   impl           knobs                 steps   ms/step(med)          +-std   vs cpu_ref vs gpu_naive
-   gpu_coalesced  block=32x8;halo_pad=true;ldg=false      5        29.0481         0.0000            -            -
-
-done: C:\Users\NEWisREAL\Workspace\KMUTT Classes\CPE393-GPU\CUDA-Lenia-Aquarium\results\official\zz-buildtest\20261201-150102\profile\nsys_profile_coalesced\run (0 failure(s))

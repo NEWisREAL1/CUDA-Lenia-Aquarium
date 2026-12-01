@@ -1,2 +1,0 @@
-name, pci.bus_id, driver_version, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W], pcie.link.gen.max, pcie.link.width.max, compute_cap
-NVIDIA GeForce RTX 3050 Ti Laptop GPU, 00000000:01:00.0, 616.64, 4096 MiB, 2100 MHz, 5871 MHz, [N/A], 3, 16, 8.6

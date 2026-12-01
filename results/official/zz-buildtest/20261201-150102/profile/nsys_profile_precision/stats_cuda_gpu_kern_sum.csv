@@ -1,5 +1,0 @@
-Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
-49.9,59587627,90,662084.7,643880.0,325996,1156650,218193.0,"lenia::<unnamed>::conv_pair_fp32(const float2 *, const float2 *, int, int, int, float2 *)"
-48.8,58288352,90,647648.4,614215.0,309067,1101128,216246.0,"void lenia::<unnamed>::conv_pair_lowp<__half2, (bool)0>(const T1 *, const T1 *, int, int, int, float, float2 *)"
-0.7,829279,6,138213.2,137893.0,136773,139845,1290.7,"void lenia::<unnamed>::growth_update_pair<float2, float2>(const T1 *, const T2 *, lenia::CouplingTable, int, int, float, float, T1 *)"
-0.6,736510,6,122751.7,122725.0,122117,123429,674.4,"void lenia::<unnamed>::growth_update_pair<__half2, float2>(const T1 *, const T2 *, lenia::CouplingTable, int, int, float, float, T1 *)"
