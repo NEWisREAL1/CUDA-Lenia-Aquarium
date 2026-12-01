@@ -148,6 +148,15 @@ with a `SUMMARY.md`, and archives it under `results/scratch/`. Options:
 Over SSH, run it inside `tmux`. See [docs/benchmark_plan.md](docs/benchmark_plan.md) for what each
 experiment feeds in the report.
 
+**Analysis.** [scripts/analyze_official.ipynb](scripts/analyze_official.ipynb) reads the newest run in
+`results/official/<machine>/` and writes every report figure to `docs/report/figures/` (PDF + PNG) and
+every table to `docs/report/tables/` (CSV + booktabs `.tex`, plus `key_numbers.json`):
+
+```
+uv run --with-requirements scripts/requirements-analysis.txt jupyter lab scripts/analyze_official.ipynb
+uv run --with-requirements scripts/requirements-analysis.txt jupyter nbconvert --to notebook --execute --inplace scripts/analyze_official.ipynb
+```
+
 ### Experiment files
 
 Each file holds shared `defaults` plus a list of `tasks`, and each task inherits the defaults. Unknown keys,

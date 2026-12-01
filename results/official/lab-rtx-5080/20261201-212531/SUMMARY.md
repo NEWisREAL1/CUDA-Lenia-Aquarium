@@ -50,6 +50,3 @@
 | ablation | block_sweep | OK | 0 | 3.1 | `results/official/lab-rtx-5080/20261201-212531/runs/block_sweep` | - |
 
 Status: OK = exit 0. FAILURES = finished but a verify check failed or a task aborted (see its log.txt).
-UNSUPPORTED/OOM_SKIPPED rows inside bench.csv are expected on GPUs without FP8/FP4 or with little memory.
-
-Send back: `results/scratch/official_lab-rtx-5080_20261201-212531.tar.gz` (or this whole folder).
