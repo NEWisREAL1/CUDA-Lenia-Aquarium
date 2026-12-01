@@ -4,6 +4,7 @@
 
 #include "impls/cpu_ref/cpu_ref.h"
 #include "impls/gpu_coalesced/gpu_coalesced.cuh"
+#include "impls/gpu_all/gpu_all.cuh"
 #include "impls/gpu_fft/gpu_fft.cuh"
 #include "impls/gpu_naive/gpu_naive.cuh"
 #include "impls/gpu_tiled/gpu_tiled.cuh"
@@ -41,6 +42,9 @@ const std::vector<ImplInfo>& list_impls() {
        {"block", "pinned", "transfer_every"}, [] { return std::unique_ptr<Simulator>(new GpuResident()); }},
       {"gpu_coalesced", "Coalesced memory access: planar SoA, warp-aligned blocks, __ldg, optional halo_pad",
        ImplKind::GPU, {"block", "halo_pad", "ldg"}, [] { return std::unique_ptr<Simulator>(new GpuCoalesced()); }},
+      {"gpu_all", "All optimizations combined: VRAM resident + planar SoA + FP16/FP32 + cuFFT or tiled+zeroskip",
+       ImplKind::GPU, {"block", "conv", "prec", "pinned"},
+       [] { return std::unique_ptr<Simulator>(new GpuAll()); }},
       {"gpu_fft", "cuFFT circular convolution: R2C x3, real-spectrum multiply, batched C2R into U planes",
        ImplKind::GPU, {"block", "fft_prec", "input", "inv_batch"},
        [] { return std::unique_ptr<Simulator>(new GpuFft()); }},

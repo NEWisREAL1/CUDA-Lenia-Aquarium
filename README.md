@@ -10,11 +10,12 @@ reference and benchmarked against a naive GPU baseline on identical inputs.
 | `cpu_ref`: single-thread double-precision reference (1st baseline) | base | done |
 | `gpu_naive`: 1 thread/cell, AoS global memory, H2D/D2H every step (2nd baseline) | base | done |
 | `gpu_fft`: cuFFT circular convolution (R2C ×3, real-spectrum multiply, batched C2R), see [docs/gpu_fft.md](docs/gpu_fft.md) | New | done |
-| Shared-memory tiled 2D convolution | Poysian | |
-| Warp-coherent zero-weight skipping | Hikaru | |
-| FP32/FP16/FP8/FP4 precision | Hikaru | |
+| Shared-memory tiled 2D convolution | Poysian | done |
+| Warp-coherent zero-weight skipping | Hikaru | done |
+| FP32/FP16/FP8/FP4 precision | Hikaru | done |
 | `gpu_resident`: persistent VRAM residency across steps (same AoS kernels) | Wan | done |
 | `gpu_coalesced`: coalesced planar SoA, warp-aligned blocks, aligned halo-pad | Wan | done |
+| `gpu_all`: combined optimization | @all | done |
 
 ## Model
 

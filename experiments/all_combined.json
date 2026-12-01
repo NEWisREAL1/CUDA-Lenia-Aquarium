@@ -1,0 +1,42 @@
+{
+  "name": "all_combined",
+  "description": "Combined all-optimizations implementation (gpu_all: fft/spatial x fp32/fp16) verified vs cpu_ref and benchmarked vs gpu_naive and top individual optimizations across 128..4096.",
+  "defaults": {
+    "preset": "presets/aquarium.json",
+    "scenario": { "type": "tiled", "creature": "mix", "spacing": 128 }
+  },
+  "tasks": [
+    {
+      "description": "Verify all 4 gpu_all variants (fft/spatial x fp32/fp16) at 128^2 and 256^2 vs cpu_ref",
+      "type": "verify",
+      "impls": ["gpu_all"],
+      "reference": "cpu_ref",
+      "sizes": [128, 256],
+      "checkpoints": [1, 10],
+      "tolerance": "report",
+      "knobs": {
+        "gpu_all": {
+          "conv": ["fft", "spatial"],
+          "prec": ["fp32", "fp16"]
+        }
+      }
+    },
+    {
+      "description": "Benchmark gpu_all (4 variants) vs gpu_naive and best individual optimizations across 128..4096",
+      "type": "bench",
+      "impls": ["gpu_naive", "gpu_tiled", "gpu_fft", "gpu_all"],
+      "sizes": [128, 256, 512, 1024, 2048, 4096],
+      "steps": 30,
+      "repeats": 3,
+      "knobs": {
+        "gpu_tiled": { "block": "32x8", "coarsen": "4x2", "fuse_src": true, "const_w": true },
+        "gpu_fft": { "input": "planar", "inv_batch": 15 },
+        "gpu_all": {
+          "conv": ["fft", "spatial"],
+          "prec": ["fp32", "fp16"]
+        }
+      },
+      "check_against": "gpu_naive"
+    }
+  ]
+}
